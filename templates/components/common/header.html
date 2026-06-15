@@ -1,0 +1,366 @@
+ 
+<div class="sticky head-sticky">
+<header class="header" role="header" aria-label="Header">  
+     
+    <div class="header-coupon" style="display:none; background-color: #07038c; color: #ffff;">
+        <div class="coupon-row row">
+            <div class="col-md-9 col-sm-12" style="text-align:left;">
+                <span>Start the New Year with better health! 15% Off <a href="https://cwrenviro.com/cwrs-rechargeable-personal-air-purifier-plus-1-free-viramasks/" style="color: #fff">CWR's Personal Air Purifier</a></span>
+            </div>
+            <!--
+            <div class="col-md-3 col-sm-12" style="text-align:left;">
+                <span>Summer Sale!</span>
+            </div>
+            -->
+            <div class="col-md-3 col-sm-12" id="coupon-code">
+                <span>Use code: <strong>NY2021</strong></span>
+            </div>
+        </div>
+    </div>
+    
+    
+    <a href="#" class="mobileMenu-toggle" data-mobile-menu-toggle="menu">
+        <span class="mobileMenu-toggleIcon"></span>
+    </a>
+    <!--
+    <div class="header-z-block">
+        <div class="blurb-block">
+            <p>Get 15% Off on All Products! (except on Austin Air products) Use code: <strong style="color: #b4df7e !important;">HOLIDAY2020</strong></p>
+        </div>
+        <div class="forgot-psw-block">
+        <p>To access your account, please reset your password <a href="/login.php?action=reset_password">here</a></p>
+        </div>
+    </div>
+    -->
+<!--    <div class="header-z-block" style="-->
+<!--    background-color:  rgb(65, 105, 225);-->
+<!--">-->
+<!--        <div class="blurb-block">-->
+<!--            <p style="-->
+<!--    letter-spacing: 2px;-->
+<!--">July 4th Special | 15% Off on Selected Items</p>-->
+<!--        </div>-->
+<!--        <div class="forgot-psw-block">-->
+<!--        <p style="-->
+<!--    font-weight: 900;-->
+<!--    letter-spacing: 2px;-->
+<!--"> Use Code: JULY2021</p>-->
+<!--        </div>-->
+<!--    </div>-->
+    
+    
+    <div class="header-logo--wrap">
+
+        
+
+        <div class="top-header-wrap row">
+            <div class="top-row-header row">
+                <div class="header-contact col-md-6 col-xs-12">
+                    <div class="outside-us-num">
+                        <a href="tel:1-772-919-8700">1-772-919-8700</a>
+                    </div>
+                    <div class="toll-fee-num">
+                        <a href="tel:1-800-444-3563">1-800-444-3563</a>
+                    </div>
+                </div>
+
+                <div class="header-quicksearch-etc col-md-6 col-xs-12">
+                    <div class="navUser-wrap">
+                        {{> components/common/navigation-top-header-custom}}
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+        <div class="header-logo {{#if theme_settings.logo_size '===' 'original'}}logo-full-size{{/if}}">
+            
+            <div class="logo-and-toggle">
+                <!--<div class="desktopMenu-toggle">
+                    <a href="javascript:void(0);" class="mobileMenu-toggle">
+                        <span class="mobileMenu-toggleIcon"></span>
+                    </a>
+                </div>-->
+                
+                {{#if page_type '===' 'default'}}
+                    <h1 class="logo-wrap">{{> components/common/store-logo}}</h1>
+                {{else}}
+                    <div class="logo-wrap">{{> components/common/store-logo}}</div>
+                {{/if}}
+            </div>
+            
+            <div class="quickSearchWrap" id="quickSearch" aria-hidden="true" tabindex="-1" data-prevent-quick-search-close>
+                     {{> components/common/navigation-menu}}
+            </div>
+            <!--<div class="navUser-wrap">
+            
+            </div>-->
+            
+
+            <div class="topspot-img">
+                <div class="topspot-img-div py-1">
+                    <a href="https://trustspot.io/store/Clean-Water-Revival-Inc"><img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/trustspot.png?t=1588921423&_ga=2.243023810.1331720479.1588812172-1335674609.1584404257" alt="trust spot icon" width="58" height="93" class="w-auto">
+                    <span class="d-block h6 text-light mt-2 mb-0">Click here to leave a review</span></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-number">
+            <div class="number-a num">
+                <a href="tel:1-800-444-3563"><img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/2sis5dnlknxmfauipe7.png?t=1757319430" width="16" alt="phone">1-800-444-3563</a>
+            </div>
+            <div class="number-b num">
+                <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/2sis5dnlknxmfauipe7.png?t=1757319430" width="16" alt="phone"> <a href="tel:1-772-919-8700">1-772-919-8700</a>
+            </div>
+        </div>
+        <a  class="cart-mobile" href="/cart.php"><img width="34" src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/cart.png?t=1757316126"></a>
+    </div>
+    
+    
+    <!-- Mobile topnav -->
+    <!--header_bottom removed-->
+    <div class="navPages-container mobile-display" id="menu" data-menu>
+        {{> components/common/mobilenav/custom-navigation-menu}}
+    </div>
+    
+    <div class="quickSearchMobile">
+        <form class="form"  action="{{urls.search}}">
+            <fieldset class="form-fieldset">
+                <div class="form-field">
+                    <div class="form-prefixPostfix wrap">
+                        <input placeholder="Search the store..." class="form-input" id="search_query_adv a" name="search_query_adv" value="{{forms.search.query}}" aria-label="search query" style="border-right: none;
+                                            border-top-left-radius: 20px;
+                                            border-bottom-left-radius: 20px;">
+                        {{!--
+                        <input class="button button--primary form-prefixPostfix-button--postfix" type="submit" value="{{lang 'search.results.form_button_text'}}">
+                        --}}
+                        <button type="submit" style="
+                            height: 42px;
+                            border: 1px solid #CCCCCC;
+                            border-left: none;
+                            width: 39px;
+                            border-top-right-radius: 20px;
+                            border-bottom-right-radius: 20px;
+                            color: #050677;
+                        "><i class="fa fa-search"></i></button> 
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+</header>
+
+<div class="mobile-cart-div big">
+    <div class="mobile-cart">
+        <a href="/cart.php">
+            <span class="fa fa-shopping-bag" aria-hidden="true"></span>
+            <span class="{{#if cart.items}} countPill--positive{{/if}} cart-quantity">{{cart.quantity}}</span>
+        </a>
+    </div>
+</div>
+
+</div>
+{{#unless page_type '===' 'default'}}
+{{#if banners.top}}
+<div class="banners" data-banner-location="top">
+    {{#each (limit banners.top_metadata 1)}}
+    <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-banner-id="{{this.banner-name}}">
+        <div data-event-type="promotion-click">
+            {{{this.content}}}
+        </div>
+    </div>
+    {{/each}}
+</div>
+{{/if}}
+
+{{/unless}}
+{{#if (lang 'display_it') '==' 'yes'}}
+<div class="redhead">
+ <span class="asterisk">***</span><span class="mtext">IS YOUR WATER HARMING YOUR BRAIN? HOW TOXINS IN TAP WATER COULD CONTRIBUTE TO ALZHEIMER’S WITH DR. ROY SPEISER</span><div class="p-lrnhead"><a class="lrnhead" id="podcast-btn" style="
+  
+">Learn More</a></div><span class="asterisk">***</span>
+</div>
+<style>
+    .redhead{
+           background-color: #F10633;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 14px;
+    }
+    .redhead .asterisk{
+        color: #FFFF05;
+        font-size: 15px;
+        margin-right: 10px;
+        letter-spacing: 4px;
+        display: flex;
+        align-items: center;
+        height: max-content;
+        line-height: 0;
+        position: relative;
+        top: 2px;
+    } 
+    .redhead .mtext{
+    color: white;
+    font-family: 'Roboto',sans-serif;
+    font-weight: 600;
+    text-align: center;
+    }
+    .redhead .lrnhead{
+        background-color: #FFFF05;
+        border-radius: 24px;
+        font-size: 12px;
+        font-family: 'Roboto',sans-serif;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-right: 12px;
+        margin-left: 12px;
+    }
+    @media(min-width:801px){
+        .lrnhead{
+            padding-top:4px;
+            padding-bottom:4px;
+        }
+    }
+    @media(max-width:1100px){
+        .redhead{
+            padding:8px;
+        }
+        .p-lrnhead{
+            display:flex;
+            width:calc(100% - 86%);
+        }
+        .mtext{
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: block;
+                max-width: 86%;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+        }
+        .lrnhead{
+            margin-top:0px !important;
+            margin-right:0 !important;
+            margin-left:0 !important;
+            white-space:nowrap;
+        }
+    }
+    @media(max-width:1100px) and (min-width:1000px){
+        .mtext{
+            width:80% !important;
+        }
+    }
+    @media(max-width:1100px){
+        .redhead .asterisk{
+            display:none !important;
+        }
+    }
+    @media(max-width:605px){
+        .mtext{
+            max-width:80%;
+        }
+        .plrnhead{
+            width:calc(100% - 84%);
+        }
+    }
+    @media(max-width:550px){
+        .mtext{
+            max-width:70%;
+        }
+        .p-lrnhead{
+            width:max-content  !important;
+        }
+    }
+    #podcast:target{
+        scroll-margin-top:80px;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+</style>
+<style>
+    
+</style>
+{{/if}}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.getElementById('podcast-btn');
+  const targetSelector = '.spotlight-section';
+  const headerSelector = '.sticky.head-sticky';
+  const homepagePath = '/'; // Change if your homepage has a different path (e.g. '/index.html')
+
+  if (!button) return;
+
+  button.addEventListener('click', e => {
+    e.preventDefault();
+
+    const currentPath = window.location.pathname;
+    const isHome = currentPath === homepagePath;
+
+    if (isHome) {
+      // Target is on this page
+      const target = document.querySelector(targetSelector);
+      const header = document.querySelector(headerSelector);
+      if (!target) return;
+
+      const getHeaderHeight = () => header ? header.offsetHeight : 0;
+      const scrollToTarget = () => {
+        const headerHeight = getHeaderHeight();
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY;
+        const scrollY = targetPosition - headerHeight - 10;
+
+        window.scrollTo({ top: scrollY, behavior: 'smooth' });
+
+        // Adjust after lazy elements load
+        const lazyElements = document.querySelectorAll('img[loading="lazy"], [data-src]');
+        lazyElements.forEach(img => {
+          img.addEventListener('load', () => {
+            const newHeaderHeight = getHeaderHeight();
+            const newTargetPosition = target.getBoundingClientRect().top + window.scrollY;
+            const newScrollY = newTargetPosition - newHeaderHeight - 10;
+            window.scrollTo({ top: newScrollY, behavior: 'smooth' });
+          }, { once: true });
+        });
+      };
+
+      scrollToTarget();
+    } else {
+      // Redirect to homepage and trigger scroll after load
+      const homeUrl = `${window.location.origin}${homepagePath}#podcast`;
+      window.location.href = homeUrl;
+    }
+  });
+
+  // Handle scrolling after redirect
+  if (window.location.hash === '#podcast') {
+    const target = document.querySelector(targetSelector);
+    const header = document.querySelector(headerSelector);
+    if (target) {
+      const getHeaderHeight = () => header ? header.offsetHeight : 0;
+      const scrollToTarget = () => {
+        const headerHeight = getHeaderHeight();
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY;
+        const scrollY = targetPosition - headerHeight - 10;
+        window.scrollTo({ top: scrollY, behavior: 'smooth' });
+      };
+      setTimeout(scrollToTarget, 500); // wait a bit for elements to load
+    }
+  }
+});
+</script>
+
+
+
+
+<!--header_bottom removed-->
+<div class="mobile-cart-div small">
+    <div class="mobile-cart">
+        <a href="/cart.php">
+            <span class="fa fa-shopping-bag" aria-hidden="true"></span>
+            <span class="{{#if cart.items}} countPill--positive{{/if}} cart-quantity">{{cart.quantity}}</span>
+        </a>
+    </div>
+</div>
+

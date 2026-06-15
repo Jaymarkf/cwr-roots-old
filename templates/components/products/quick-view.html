@@ -1,0 +1,18 @@
+<div class="modal-body quickView">
+    {{> components/products/product-view schema=false}}
+    	{{#eachIndex (split product.description '<!-- split -->')}}
+    
+
+    
+     {{#if index '==' '0' }}
+            
+           
+                
+                <div role="tabpanel" aria-hidden="false" class="tab-content has-jsContent is-active" id="tab-overview">{{{item}}}</div>
+                
+            
+    {{/if}}
+
+
+     {{/eachIndex}}  
+</div>

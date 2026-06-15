@@ -1,0 +1,827 @@
+{{#each product.reviews.messages}}
+    {{#if error}}
+        {{> components/common/alert-error error}}
+    {{/if}}
+    {{#if success}}
+        {{> components/common/alert-success success}}
+    {{/if}}
+{{/each}}
+
+<div class="productView row" {{#if settings.data_tag_enabled}} data-event-type="product" data-entity-id="{{product.id}}" data-name="{{product.title}}" data-product-category="{{#each product.category}}{{#if @last}}{{this}}{{else}}{{this}}, {{/if}}{{/each}}" data-product-brand="{{product.brand.name}}" data-product-price="{{#if product.price.with_tax}}{{product.price.with_tax.value}}{{else}}{{product.price.without_tax.value}}{{/if}}" data-product-variant="single-product-option"{{/if}}>
+    {{!--
+        Note that these image sizes are coupled to image sizes used in /assets/js/theme/common/product-details.js
+        for variant/rule image replacement
+    --}}
+    <section class="productView-images" data-image-gallery>
+        <figure class="productView-image"
+                data-image-gallery-main
+                data-zoom-image="{{getImage product.main_image 'zoom_size' (cdn theme_settings.default_image_product)}}"
+                >
+            <div class="productView-img-container">
+                <a href="{{getImage product.main_image 'zoom_size' (cdn theme_settings.default_image_product)}}">
+                    <img class="productView-image--default lazyload" 
+                         id="product-view-image-modal"
+                         data-sizes="auto" 
+                         src="{{cdn 'img/loading.svg'}}" 
+                         data-src="{{getImage product.main_image 'product_size' (cdn theme_settings.default_image_product)}}"
+                         alt="{{product.main_image.alt}}" title="{{product.main_image.alt}}" data-main-image>
+                         <div style="position:absolute;left:calc(100% - 120px);display:flex;flex-direction: column;height:100%;width:120px;padding-top:10px;padding-right:10px;">
+                            {{#each product.custom_fields}}
+                                {{#if name '===' "Badge"}}
+                                    {{#if value '===' "our most popular shower filter"}}
+                                            <img class="custom-badge" src="{{cdn 'img/badge/our-most-popular-shower-filter.png'}}" alt="">        
+                                    {{/if}}
+                                    
+                                    {{#if value '===' "Maximum contaminant reduction"}}
+                                        <img class="custom-badge" src="{{cdn 'img/badge/maximum-contaminant-reduction.png'}}" alt="">        
+                                    {{/if}}
+                                    
+                                    {{#if value '===' "our best seller"}}
+                                        <img class="custom-badge" src="{{cdn 'img/badge/our-best-seller.png'}}" alt="">        
+                                    {{/if}}
+                                    
+                                    {{#if value '===' "Best air filters plus germ reduction"}}
+                                        <img class="custom-badge" src="{{cdn 'img/badge/best-air-filter-plus-germ-reduction.png'}}" alt="">        
+                                    {{/if}}
+
+                                {{/if}}
+
+                            {{/each}}
+                        </div>
+                </a>
+            </div>
+        </figure>
+        <meta name itemprop="image" content="{{getImage product.main_image 'product_size' (cdn theme_settings.default_image_product)}}">
+        <ul class="productView-thumbnails"{{#gt product.images.length 7}} data-slick='{
+                "infinite": false,
+                "mobileFirst": true,
+                "slidesToShow": 7,
+                "slidesToScroll": 1,
+                "dots": false
+            }'{{/gt}}>
+            {{#each product.images}}
+                <li class="productView-thumbnail">
+                    <a
+                        class="productView-thumbnail-link"
+                        href="{{getImage this 'product_size' (cdn ../theme_settings.default_image_product)}}"
+                        data-image-gallery-item
+                        data-image-gallery-new-image-url="{{getImage this 'product_size' (cdn ../theme_settings.default_image_product)}}"
+                        data-image-gallery-zoom-image-url="{{getImage this 'zoom_size' (cdn ../theme_settings.default_image_product)}}">
+                        <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage this 'productview_thumb_size' (cdn ../theme_settings.default_image_product)}}" alt="{{this.alt}}" title="{{this.alt}}">
+                    </a>
+                </li>
+            {{/each}}
+        </ul>
+        {{#if product.id '==' 169}}
+          <div class="container-badge-austin-jssr" style="margin-top: 40px;display: flex;gap: 40px;justify-content:space-evenly;">
+            <div class="col-badge-austin-jr" style="display:flex;align-items:center;justify-content:center;">
+                <img data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/image-10.png" src="{{cdn 'img/loading.svg'}}" class="lazyload" alt="austin badge proof"  style="width:80%;">
+            </div>
+             <div class="col-badge-austin-jr" style="display:flex;alignitems:center;justify-content:center;">
+                <img data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/image-11.png" src="{{cdn 'img/loading.svg'}}" class="lazyload" alt="austin badge proof"  style="width:80%;">
+            </div>
+            <div class="col-badge-austin-jr" style="display:flex;align-items:center;justify-content:center;">
+                <img data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/image-12.png" src="{{cdn 'img/loading.svg'}}" class="lazyload" alt="austin badge proof" style="width:80%;">
+            </div>
+            <div class="col-badge-austin-jr" style="display:flex;align-items:center;justify-content:center;">
+                <img data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/image-13.png" src="{{cdn 'img/loading.svg'}}" class="lazyload" alt="austin badge proof" style="width:80%;">
+            </div>
+          </div>
+        {{/if}}
+    </section>
+    <section class="productView-details">
+        <div class="productView-product">
+            {{#if page_type '===' 'product'}}
+                {{#or product.price.non_sale_price_with_tax product.price.non_sale_price_without_tax}}
+                    <div class="sale-flag-side">
+                        <span class="sale-text">Sale</span>
+                    </div>
+                {{/or}}
+            {{/if}}
+
+            <h1 id="getPopTitle" class="productView-title main-heading" {{#if schema}}itemprop="name"{{/if}}>{{product.title}}</h1>
+            
+            <!--stamped-->
+            <div class="product-card-stamp">
+                <span class="stamped-product-reviews-badge stamped-main-badge" data-id="{{ product.id }}" data-product-type="{{product.type}}" data-product-title='{{product.title}}'  style="display: inline-block;">{{ product.metafields.stamped.badge }}</span>
+            </div>
+            
+            {{#if product.brand}}
+                <span class="productView-brand"{{#if schema}} itemprop="brand" itemscope itemtype="http://schema.org/Brand"{{/if}}>
+                    <a href="{{product.brand.url}}"{{#if schema}} itemprop="url"{{/if}}><span{{#if schema}} itemprop="name"{{/if}}><strong>{{product.brand.name}}</strong></span></a>
+                </span>
+            {{/if}}
+            {{#if product.sku}}
+                <div class="productSKU">
+                    <dt class="productView-info-name sku-label">{{lang 'products.sku'}}</dt>
+                    <dd class="productView-info-value" data-product-sku>{{product.sku}}</dd>
+                </div>
+            {{/if}}
+            {{#and product.sku product.upc}}<span style="position:relative; padding: 0 3px; top: -1px;">|</span>{{/and}}
+            {{#if product.upc}}
+                <div class="productUPC">
+                    <dt class="productView-info-name upc-label">{{lang 'products.upc'}}</dt>
+                    <dd class="productView-info-value" data-product-upc>{{product.upc}}</dd>
+                </div>
+            {{/if}}
+
+            {{#if product.availability}}
+                <!--<div>
+                    <dt class="productView-info-name">{{lang 'products.availability'}}</dt>
+                    <dd class="productView-info-value">{{product.availability}}</dd>
+                </div>-->
+            {{/if}}
+            
+            
+            <!--ifstartingprice-->
+            {{#if product.id '==' '205'}}
+                {{!--
+                <div class="starting-price">
+                    <p class="productView-price">
+                         <span>Starting at {{product.price.without_tax.formatted}}</span> 
+                        <span>Starting at $1,895.00</span>
+                    </p>
+                </div>
+                --}}
+                {{!--
+                <div class="contact-us-product-view">
+                    <p>Contact us for pricing on the custom filtration system for your water OR complete our <a href="/whole-house-questionnaire/">whole house questionnaire</a> and we will contact you.</p>
+                </div>
+                --}}
+                
+                <div class="contact-us-product-view">
+                    <p>Call for pricing: <a href="tel:1-772-919-8700">1-772-919-8700</a> | <a href="tel:1-800-444-3563">1-800-444-3563</a></p>
+                </div>
+                
+                
+            {{else}}
+
+                <!--noprice-->
+                {{#if product.price.without_tax.formatted '===' '$0.00'}}
+
+                    <div class="call-for-price global-call-for-price">
+                        <p>Due to the manufacturer's online marketing policy, we cannot show the discount pricing. Call in your order at 800-444-3563 Monday-Friday 8:00AM-5:00 PM</p>
+                    </div>
+                    
+                    <div class="call-for-price" id="healthway-tabletop-purifier-call" style="display:none;">
+                        <p>HealthWay 10600-09 Tabletop Air Purifier is currently available in White color only. Call in your orders at 800-444-3563 from 8:00 AM to 5:00 PM Monday – Friday.</p>
+                    </div>
+
+                {{else}}
+
+                    {{#if product.call_for_price}}
+                        <p class="productView-price">
+                            <span>{{product.call_for_price}}</span>
+                        </p>
+                    {{/if}}
+                    <div class="productView-price">
+                        {{#or customer (if theme_settings.restrict_to_login '!==' true)}}
+                            {{> components/products/price price=product.price schema_org=schema}}
+                        {{else}}
+                            {{> components/common/login-for-pricing}}
+                        {{/or}}
+                        
+                        {{#each product.custom_fields}}
+                            {{#if name '===' "Replacement"}}
+                                <dd class="productView-info-value" style="font-weight: bold;">{{{value}}}</dd>
+                            {{/if}}
+                        {{/each}}
+                    </div>
+
+                    {{#if settings.bulk_discount_enabled}}
+                        {{> components/products/bulk-discount-rates bulk_discount_rates=product.bulk_discount_rates}}
+                    {{/if}}
+                    <style>
+                        #banner-region- {
+                            display: flex !important;
+                            justify-content: center;
+                        }
+                    </style>
+                    {{{region name="product_below_price"}}}
+
+                    <div class="productView-rating"{{#if product.num_reviews '>' '0'}}test{{#if schema}} itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating"{{/if}}{{/if}}>
+                        {{#if settings.show_product_rating}}
+                            {{#if product.num_reviews '>' 0}}
+                                {{#if schema}}
+                                    <meta itemprop="ratingValue" content="{{product.rating}}">
+                                    <meta itemprop="ratingCount" content="{{product.num_reviews}}">
+                                    <meta itemprop="reviewCount" content="{{product.num_reviews}}">
+                                {{/if}}
+                            {{/if}}
+                            {{> components/products/ratings rating=product.rating}}
+                            <span class="productView-reviewLink">
+                                {{#if product.num_reviews '>' '0'}}
+                                    <a href="{{product.url}}#product-reviews">
+                                        {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                                    </a>
+                                {{else}}
+                                    {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                                {{/if}}
+                            </span>
+                        {{/if}}
+                        {{#if settings.show_product_reviews}}
+                            <span class="productView-reviewLink">
+                                <a href="{{product.url}}{{#if is_ajax}}#write_review{{/if}}"
+                                   {{#unless is_ajax }}data-reveal-id="modal-review-form"{{/unless}}>
+                                   <i class="icon" aria-hidden="true" style="position: relative; top: -1px;">
+                                        <svg><use xlink:href="#icon-plus" /></svg>
+                                    </i>
+                                   <strong style="text-decoration: underline;">{{lang 'products.reviews.new'}}</strong>
+                                </a>
+                            </span>
+                            {{> components/products/modals/writeReview}}
+                        {{/if}}
+                    </div>
+                    
+                    
+                    <div class="productView-specs" id="custom-product-specs" style="display:none;">
+                        {{#all product.weight theme_settings.show_product_weight}}
+                            <div>
+                                <dt class="productView-info-name">{{lang 'products.weight'}}</dt>
+                                <dd class="productView-info-value" data-product-weight>{{product.weight}}</dd>
+                            </div>
+                        {{/all}}
+                        {{#all product.width product.height product.depth theme_settings.show_product_dimensions}}
+                            <div>
+                                <dt class="productView-info-name">{{lang 'products.height'}}</dt>
+                                <dd class="productView-info-value" data-product-height>
+                                    {{product.height}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                    ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                    ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt class="productView-info-name" id="width-name">{{lang 'products.width'}}</dt>
+                                <dd class="productView-info-value" data-product-width>
+                                    {{product.width}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                    ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                    ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </dd>
+                            </div>
+                        {{/all}}
+                        {{#if product.condition}}
+                            <div>
+                                <dt class="productView-info-name">{{lang 'products.condition'}}</dt>
+                                <dd class="productView-info-value">{{product.condition}}</dd>
+                            </div>
+                        {{/if}}
+                    </div>
+                    
+                <div class="productView-specs" id="dimension-fields">
+                    {{#each product.custom_fields}}
+                        {{#if name '===' 'Height'}}
+                            <div>
+                                <dt class="productView-info-name" id="{{name}}-checkerDimension">{{name}}:</dt>
+                                <dd class="productView-info-value">{{value}}</dd>
+                            </div>    
+                        {{/if}}
+                        
+                        {{#if name '===' 'Diam'}}
+                            <div>
+                                <dt class="productView-info-name">{{name}}:</dt>
+                                <dd class="productView-info-value">{{value}}</dd>
+                            </div>    
+                        {{/if}}
+                    {{/each}}
+                 </div>
+                 
+                <div class="productView-specs" id="default-product-specs">
+                    {{!-- Reverse Osmosis 4 & 5 --}}
+                    {{#or (if product.sku '==' 'POU-ROCWR1')(if product.sku '==' 'POU-ROCWR2')}}
+                        {{#each product.custom_fields}}
+                            {{#if name '===' "Dimensions"}}
+                            <div>
+                                <dt class="productView-info-name">{{name}}:</dt>
+                                <dd class="productView-info-value">{{value}}</dd>
+                            </div>
+                            {{/if}}
+                        {{/each}}
+                    {{/or}}
+                    {{!-- NOT Reverse Osmosis 4 & 5 --}}
+                    <div {{#or (if product.sku '==' 'POU-ROCWR1')(if product.sku '==' 'POU-ROCWR2')}}style="display: none;"{{/or}}>
+                        {{#all product.weight theme_settings.show_product_weight}}
+                            <div style="display: none;">
+                                <dt class="productView-info-name">{{lang 'products.weight'}}</dt>
+                                <dd class="productView-info-value" data-product-weight>{{product.weight}}</dd>
+                            </div>
+                        {{/all}}
+                        {{#all product.width product.height product.depth theme_settings.show_product_dimensions}}
+                            <div>
+                                <dt class="productView-info-name">{{lang 'products.width'}}</dt>
+                                <dd class="productView-info-value" data-product-width>
+                                    {{product.width}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                    ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                    ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt class="productView-info-name">{{lang 'products.height'}}</dt>
+                                <dd class="productView-info-value" data-product-height>
+                                    {{product.height}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                    ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                    ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt class="productView-info-name">{{lang 'products.depth'}}</dt>
+                                <dd class="productView-info-value" data-product-depth>
+                                    {{product.depth}}
+                                    {{#if settings.measurements.length '==' 'Centimeters'}}
+                                    ({{lang 'products.measurement.metric'}})
+                                    {{else}}
+                                    ({{lang 'products.measurement.imperial'}})
+                                    {{/if}}
+                                </dd>
+                            </div>
+                        {{/all}}
+                    </div>
+                    {{!--  SHOW THE CUSTOM FIELD WIDTH OF ONLY Crown Stainless Steel Undercounter Water Filter (Product)  --}}
+                    {{#if product.sku '==' 'CWR-IMPSS'}}
+                      {{#each product.custom_fields}}
+                            {{#if (lowercase (dashcase name)) '===' "width"}}
+                            <div>
+                                <dt class="productView-info-name">{{name}}:</dt>
+                                <dd class="productView-info-value">{{value}}</dd>
+                            </div>
+                            {{/if}}
+                        {{/each}}
+                    {{/if}}
+                    
+                    
+                    
+                    
+                    
+                    {{#if product.condition}}
+                        <div>
+                            <dt class="productView-info-name">{{lang 'products.condition'}}</dt>
+                            <dd class="productView-info-value">{{product.condition}}</dd>
+                        </div>
+                    {{/if}}
+                </div>
+                
+                    
+                        
+                    {{product.detail_messages}}
+
+                {{/if}}
+            {{/if}}
+        </div>
+        {{#and product.warranty theme_settings.show_short_desc}}
+            <div class="productView-warranty">
+                {{{product.warranty}}}
+            </div>
+        {{/and}}
+        
+        
+        <!--noprice-->
+        {{#if product.id '==' '205'}}
+        {{else}}
+            {{#if product.price.without_tax.formatted '===' '$0.00'}}
+            {{else}}
+            <div class="productView-options page-product">
+                <form class="form" method="post" action="{{product.cart_url}}" enctype="multipart/form-data"
+                      data-cart-item-add>
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="product_id" value="{{product.id}}"/>
+
+                    <div class="productView-options-wrap" data-product-option-change style="display:none;">
+                        {{#if product.options}}
+                            <div class="productView-options-inner">
+                                {{#each product.options}}
+                                    {{{dynamicComponent 'components/products/options'}}}
+                                {{/each}}
+                            </div>
+                        {{/if}}
+                    </div>
+
+                    {{#any product.shipping product.gift_wrapping_available product.stock_level}}
+                        <div class="shipping-giftWrap-stock">
+                            {{#if product.shipping}}
+                                {{#unless product.shipping.calculated}}
+                                    {{#if product.shipping.price.value '===' 0}}
+                                        <div class="productView-shipping productView-shipping--free">
+                                            <dt class="productView-info-name hide-label">{{lang 'products.shipping'}}</dt>
+                                            <dd class="productView-info-value uppercase"><strong>{{lang 'products.shipping_free'}}</strong></dd>
+                                        </div>
+                                    {{else}}
+                                        <div class="productView-shipping">
+                                            <dt class="productView-info-name">Fixed Shipping Cost: </dt>
+                                            <dd class="productView-info-value">{{product.shipping.price.formatted}}</dd>
+                                        </div>
+                                    {{/if}}
+                                {{/unless}}
+                            {{/if}}
+                            {{#if product.gift_wrapping_available}}
+                                <div class="productView-giftWrap">
+                                    <dt class="productView-info-name">{{lang 'products.gift_wrapping'}}</dt>
+                                    <dd class="productView-info-value">{{lang 'products.gift_wrapping_available'}}</dd>
+                                </div>
+                            {{/if}}
+                            <div class="form-field--stock{{#unless product.stock_level}} u-hiddenVisually{{/unless}}">
+                                <dt class="productView-info-name">{{lang 'products.current_stock'}}</dt>
+                                <dd class="productView-info-value"><span data-product-stock>{{product.stock_level}}</span></dd>
+                            </div>
+                        </div>
+                    {{/any}}
+    
+
+                    {{#if product.can_purchase}}
+                        {{> components/products/add-to-cart}}
+                    {{else}}
+                        {{#if product.sku '==' 'BB'}}
+                            <style>
+                                #bread-checkout-btn{
+                                    margin: auto;
+                                    width: auto !important;
+                                }
+                                div#bread-checkout-btn #bread-finance-div{
+                                    height: auto !important;
+                                }
+                                .productView.row section.productView-details .productView-options .form-action {
+                                    margin: 0 auto;
+                                    float: unset;
+                                    max-width: 241px;
+                                    @media screen and (max-width: 1500px){
+                                        width: auto;
+                                        max-width: 241px;
+                                        padding: 0;
+                                    }
+                                }
+                                div#bread-checkout-btn a {
+                                    padding: 0.15rem 1rem;
+                                    display: block;
+                                    @media screen and (max-width: 1500px){
+                                        font-size: 14px;
+                                    }
+                                }
+
+                            </style>
+                            {{> components/common/alert-error 'Out Of Stock'}}
+                        {{/if}}
+                    {{/if}}
+                    
+                    {{#if product.out_of_stock}}
+                        {{#if product.out_of_stock_message}}
+                            {{> components/common/alert-error product.out_of_stock_message}}
+                        {{else}}
+                            {{> components/common/alert-error (lang 'products.sold_out')}}
+                        {{/if}}
+                        <span class="button button--primary button--out-of-stock">Out of Stock</span>
+                    {{/if}}
+                </form>
+                <!--original location of wishlis-dropdown in components/product/add-to-cart-->
+                {{#if settings.show_wishlist}}
+                    {{> components/common/wishlist-dropdown}}
+                {{/if}}
+                {{#if product.release_date }}
+                    <p class="release-date">{{product.release_date}}</p>
+                {{/if}}
+                
+
+            </div>
+            {{/if}}
+        {{/if}}
+        
+
+        {{> components/common/share}}
+        
+            {{#or (if product.sku '==' 'CWR-DELUXE')(if product.sku '==' 'CWR-RFCARBZ')(if product.sku '==' 'CWR-TABLETOP')(if product.sku '==' 'CWR-RFEGFN')(if product.sku '==' 'CWR-TABLETOP')(if product.sku '==' 'CWR-RFMAINTABLETOP')(if product.sku '==' 'THFS-Special')}}           
+                <div class="productView-rating"{{#if schema}} itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating"{{/if}} style="display: none;">
+  
+         
+                                {{#if schema}}
+                                    <meta itemprop="ratingValue" content="5">
+                                    <meta itemprop="ratingCount" content="{{product.num_reviews}}">
+                                    <meta itemprop="reviewCount" content="{{product.num_reviews}}">
+                                {{/if}}
+           
+                </div>
+                
+                <script>
+                    $( document ).ready(function() {
+                        setTimeout(function(){
+                            var reviewsCountLength = $(".product-card-stamp .stamped-badge-caption").attr("data-reviews");
+                            var reviewsCountRating = $(".product-card-stamp .stamped-badge-caption").attr("data-rating");
+                            
+                            $('.productView-rating meta[itemprop="ratingValue"]').attr('content', reviewsCountRating);
+                            $('.productView-rating meta[itemprop="ratingCount"]').attr('content', reviewsCountLength);
+                            $('.productView-rating meta[itemprop="reviewCount"]').attr('content', reviewsCountLength);
+                            
+                            if(reviewsCountLength == 0){
+                                <meta itemprop="reviewCount" content="testing">
+                            }
+                        }, 3000);
+                    });
+                </script>
+            {{/or}}
+            
+            
+            {{#or (if product.sku '==' 'Tanks-1')(if product.sku '==' 'CWR-RFPRETABLETOP') }}
+            <div class="productView-rating"{{#if schema}} itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating"{{/if}} style="display: none;">
+  
+         
+                                {{#if schema}}
+                                    <meta itemprop="ratingValue" content="1">
+                                    <meta itemprop="ratingCount" content="1">
+                                    <meta itemprop="reviewCount" content="1">
+                                {{/if}}
+           
+            </div>
+          
+            <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "Product",
+              "@id": "{{product.url}}#product",
+              "aggregateRating": {
+              "@type": "AggregateRating",
+                "bestRating": "1",
+                "ratingCount": "1",
+                "ratingValue": "1"
+              },
+              "image": "{{getImage this 'product_size' (cdn ../theme_settings.default_image_product)}}",
+              "name": "{{product.title}}",
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "highPrice": "0",
+                "lowPrice": "0",
+                "offerCount": "1",
+                "offers": [
+                  {
+                    "@type": "Offer",
+                    "url": "{{product.url}}"
+                  } 
+                ]
+              }
+            } 
+            </script> 
+                <script>
+                    $( document ).ready(function() {
+                        setTimeout(function(){
+                            var reviewsCountLength = $(".product-card-stamp .stamped-badge-caption").attr("data-reviews");
+                            var reviewsCountRating = $(".product-card-stamp .stamped-badge-caption").attr("data-rating");
+                            
+                            $('.productView-rating meta[itemprop="ratingValue"]').attr('content', reviewsCountRating);
+                            $('.productView-rating meta[itemprop="ratingCount"]').attr('content', reviewsCountLength);
+                            $('.productView-rating meta[itemprop="reviewCount"]').attr('content', reviewsCountLength);
+                            
+                            if(reviewsCountLength == 0){
+                                <meta itemprop="reviewCount" content="testing">
+                            }
+                        }, 3000);
+                    });
+                </script>
+            {{/or}}
+            
+            <script>
+    {{#if page_type '===' 'product'}}
+    function addEventListenerStamped(el, eventName, handler) { 
+   if (el.addEventListener) { el.addEventListener(eventName, handler); }
+   else { el.attachEvent('on' + eventName, function () { handler.call(el); }); } 
+}
+
+
+addEventListenerStamped(document, 'stamped:reviews:loaded', function(e) {
+    var ratingCount = jQueryStamped('meta[itemprop="reviewCount"]').attr('content');
+        var ratingValue = jQueryStamped('meta[itemprop="ratingValue"]').attr('content');
+
+
+        var price = '{{ product.price.without_tax.value }}';
+        var richSnippet = {
+            "@context": "http://schema.org",
+            "@type": "Product",
+            "@id": "{{product.url}}#product"
+        }
+        if (parseInt(ratingValue) > 0){
+            richSnippet.aggregateRating = {
+                "@type": "AggregateRating",
+                "ratingValue": ratingValue,
+                "reviewCount": ratingCount
+            }
+        }
+        var script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.innerHTML = JSON.stringify(richSnippet);
+        document.getElementsByTagName('head')[0].appendChild(script);
+});
+{{/if}}
+        </script>
+            
+          <!--{{> components/common/product-page-details-bottom}}-->
+    </section>
+    <!--{{> components/common/product-page-details-bottom}}-->
+</div>
+
+<div id="previewModal" class="modal modal--large" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content"></div>
+    <div class="loadingOverlay"></div>
+</div>
+
+{{#if product.sku '==' 'RF-6UCB2-----------remove november-25-2024'}}
+        <div id="myModalPop" class="modalPop RF-6UCB2" style="display: block;">
+            <div class="modal-contentPop">
+                <span class="closePop">×</span>
+                <div class="promo-code-message">
+                    <div class="popup-img">
+                        <a href="/gravity-ceramic-with-metalgon-filter/">
+                        <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/imperial-gravity-filters-2x.png?t=1712629770" alt="Imperial Gravity Filter - In Stock" height="336px" width="336px"></a>
+                    </div>
+                    <div class="popup-text">
+                        <h3><a href="/gravity-ceramic-with-metalgon-filter/">Imperial Gravity<br> Filters - In Stock</a></h3><a href="/gravity-ceramic-with-metalgon-filter/" class="click-here">Click Here</a>
+                    </div>
+                </div>
+            </div>
+            <div class="bgOverlay"></div>
+        </div> 
+{{/if}}
+<script>
+$( document ).ready(function() {
+    if ( ($('.productView-title.main-heading:contains("Whole House Carbon Block for Chlorine Removal")').length > 0) || ($('.productSKU > .productView-info-value:contains("POE-BIG20CARB")').length > 0) ) {
+        $("#custom-product-specs").show();
+        $("#default-product-specs").hide();
+        
+        $("#width-name").html("Width:");
+        
+    } else {
+        $("#custom-product-specs").hide();
+        $("#default-product-specs").show();
+    }
+    
+    if ( $('#Height-checkerDimension').length > 0 ) {
+        $("#dimension-fields").show();
+        $("#default-product-specs").hide();
+    } else {
+        if ( ($('.productView-title.main-heading:contains("Whole House Carbon Block for Chlorine Removal")').length > 0) || ($('.productSKU > .productView-info-value:contains("POE-BIG20CARB")').length > 0) ) {
+            $("#custom-product-specs").show();
+            $("#default-product-specs").hide();
+        } else {
+            $("#dimension-fields").hide();
+            $("#default-product-specs").show();
+        }
+    }
+});
+</script>
+{{#if product.sku '==' 'RF-6UCB2'}}
+<script>
+$(document).ready(function() {
+    var isshow = localStorage.getItem('isshow');
+    if (isshow== null) {
+        localStorage.setItem('isshow', 1);
+        // $("#myModalPop.RF-6UCB2").show();
+    }
+});
+
+    var modal = document.getElementById("myModalPop");
+    var span = document.getElementsByClassName("closePop")[0];
+
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+    
+    $("#myModalPop.RF-6UCB2 .bgOverlay").click(function(){
+     $("#myModalPop.RF-6UCB2").hide();
+    });
+            
+   window.onclick = function(event) {
+        if (event.target == modal) {
+           modal.style.display = "none";
+        }
+    }
+</script>
+<style>
+#myModalPop.RF-6UCB2 .modal-contentPop {
+    padding: 35px 35px;
+    transform: translateY(-50%);
+    top: 25%;
+    position: relative;
+    width: 569px;
+    text-align: center;
+    background-color: #f3f3f3;
+    box-shadow: 0px 0px 24px #0000004D;
+    border: 0;
+}
+#myModalPop.RF-6UCB2 .closePop {
+    color: #fff;
+    float: right;
+    font-size: 18px;
+    font-weight: bold;
+    right: -8px;
+    position: absolute;
+    top: -8px;
+    background: #003551;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message h3:first-child {
+    margin-top: 0% !important;
+    font-size: 30px;
+    color: #003551;
+    text-align: left;
+}
+#myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message h3:first-child a {
+    color: #003551;
+}
+#myModalPop.RF-6UCB2 .modal-contentPop {
+    width: 569px;
+    text-align: center;
+    padding: 35px 35px;
+    border: 8px solid #fff;
+    z-index: 9999;
+}
+#myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message .popup-img {
+    width: 40%;
+}
+#myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message .popup-text {
+    width: 60%;
+    padding-left: 7%;
+}
+#myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message {
+    display: flex;
+    align-items: center;
+}
+#myModalPop .modal-contentPop .promo-code-message .popup-text a.click-here {
+    background-color: #f20732;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 18px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    width: 171px;
+    justify-content: center;
+    border-radius: 28px;
+    margin-top: 1.35rem;
+}
+.bgOverlay {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    cursor: pointer;
+}
+@media screen and (max-width: 999px){
+    #myModalPop.RF-6UCB2 .modal-contentPop {
+        top: 40%;
+    }
+}
+
+@media screen and (max-width: 600px){
+    #myModalPop.RF-6UCB2 .modal-contentPop {
+        width: 90%;
+    }
+    #myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message h3:first-child {
+        font-size: 25px;
+    }
+}
+
+@media screen and (max-width: 500px){
+    #myModalPop.RF-6UCB2 .modal-contentPop {
+        width: 90%;
+        top: 40%;
+    }
+    #myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message {
+        flex-direction: column;
+    }
+    #myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message .popup-img {
+        width: 100%;
+    }
+    #myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message .popup-img {
+        width: 50%;
+    }
+    #myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message .popup-text {
+        width: 100%;
+        padding-left: 0;
+        text-align: center;
+        margin-top: 1.75rem;
+    }
+    #myModalPop.RF-6UCB2 .modal-contentPop .promo-code-message h3:first-child {
+        text-align: center;
+        font-size: 25px;
+    }
+    #myModalPop .modal-contentPop .promo-code-message .popup-text a.click-here {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 18px;
+    }
+}
+</style>
+{{/if}}

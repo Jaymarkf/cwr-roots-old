@@ -1,0 +1,244 @@
+{{#if banners.bottom}}
+    {{#if settings.data_tag_enabled}}
+        <div class="banners" data-banner-location="bottom">
+            {{#each (limit banners.bottom_metadata 1)}}
+                <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-name="{{this.banner-name}}">
+                    <div data-event-type="promotion-click">
+                        {{{this.content}}}
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+    {{else}}
+        <div class="banners" data-banner-location="bottom">
+            <div class="banner">
+                {{{limit banners.bottom 1}}}
+            </div>
+        </div>
+    {{/if}}
+{{/if}}
+
+{{#if settings.show_newsletter_box}}
+    <div class="footer-newsletter-bg footer-newsletter" style="background-image: url('https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/newsletter.png?t=1578551258&_ga=2.171861155.264445008.1578530061-1805082025.1578530061');">
+       <div class="footer-newsletter-row row">
+           {{> components/common/custom-subscription-form}}
+       </div>
+        <!--{{> components/common/subscription-form}}-->
+    <!--</div>-->
+    <!--<div class="footer-blurb">
+        <p><strong>“Endocrine Disrupting Chemicals found in water including; pesticides, plastics and industrial chemicals have been connected to infertility, obesity, neurological issues and diabetes.”</strong> <i>Journal of Clinical Endocrinology (2014) 99(11):37A</i></p>
+    </div>-->
+    </div>
+{{/if}}
+<div class="footer-blurb">
+    <p><strong>“Endocrine Disrupting Chemicals found in water including; pesticides, plastics and industrial chemicals have been connected to infertility, obesity, neurological issues and diabetes.”</strong> <span>Journal of Clinical Endocrinology (2014) 99(11):37A</span></p>
+</div>
+
+<footer class="footer" role="contentinfo">
+
+    <div class="footerRow row">
+       
+        <div class="col-md-8 col-sm-8 col-xs-12 footer-links">
+            <div class="footer-links-row row">
+               
+                <div class="col-md-4 footer-category the-footer-links">
+                <article class="footer-info-col footer-info-dropdown footer-info-col--small" data-section-type="footer-categories">
+                    <h5 class="footer-info-heading">
+                        {{lang 'footer.categories'}}
+                        <span class="icon" aria-hidden="true">
+                            <svg><use xlink:href="#icon-downselector" /></svg>
+                        </span>
+                    </h5>
+                    <ul class="footer-info-list">
+                        {{#each categories}}
+                            <li>
+                                <a href="{{url}}">{{name}}</a>
+                            </li>
+                        {{/each}}
+                        {{#if settings.gift_certificates_enabled}}
+                            <li>
+                                <a href="{{urls.gift_certificate.purchase}}">{{lang 'common.gift_cert'}}</a>
+                            </li>
+                        {{/if}}
+                    </ul>
+                    <h5 class="footer-info-heading"><a href="/reviews/">REVIEWS</a></h5>
+                    <a href="/reviews/"><div id="label_reviews"><img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/stamped-stars-cwr.png?t=1706506922" style="width: 13%;" alt="stamped review star"> <span id="count-rev"></span></div></a>
+                    <a href="/write-a-review/" class="write-rev-link">Write a Review</a>
+                    <div>&nbsp;</div>
+                    <div>&nbsp;</div>
+                    
+                </article>
+                </div>
+
+                <div class="col-md-4 footer-information the-footer-links">
+                <article class="footer-info-col footer-info-dropdown footer-info-col--small" data-section-type="footer-webPages">
+                    <h5 class="footer-info-heading">
+                        {{lang 'footer.navigate'}}
+                        <span class="icon" aria-hidden="true">
+                            <svg><use xlink:href="#icon-downselector" /></svg>
+                        </span>
+                    </h5>
+                    <ul class="footer-info-list">
+                        <!--{{#each pages}}
+                            <li>
+                                <a href="{{url}}">{{name}}</a>
+                            </li>
+                        {{/each}}-->
+                        <!--<li>
+                            <a href="{{urls.sitemap}}">{{lang 'sitemap.page_title'}}</a>
+                        </li>-->
+                        <li>
+                            <a href="/info-center/">Information Center</a>
+                        </li>
+                        <!--<li>-->
+                        <!--    <a href="/financing/">Financing</a>-->
+                        <!--</li>-->
+                        <li>
+                            <a href="/info-center/warranty-registration/">Warranty Registration</a>
+                        </li>
+                        <li>
+                            <a href="/info-center/about-cwr/return-policy/">Return Policy</a>
+                        </li>
+                        <li>
+                            <a href="/privacy-policy/">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a href="/whole-house-questionnaire/">Whole House Questionnaire</a>
+                        </li>
+                        <li>
+                            <a href="/info-center/about-cwr/">About Us</a>
+                        </li>
+                        <li>
+                            <a href="/contact-us/">Contact Us</a>
+                        </li>
+                        <!--
+                        <li>
+                           <a href="/bread-financing/">Bread Financing</a>
+                        </li>
+                        -->
+                        <li>
+                            <a href="/info-center/customer-testimonials/client-base">Peek Into Our Client Base</a>
+                        </li>
+                        <li>
+                            <a href="https://cwrenviro.goaffpro.com/login" target="_blank">Affiliate Account</a>
+                        </li>
+                    </ul>
+                </article>
+                </div>
+
+                <div class="col-md-4 footer-social the-footer-links">
+                <article class="footer-info-col footer-mobile-limited footer-info-col--small" data-section-type="footer-webPages">
+<!--                    <h5 class="footer-info-heading">{{lang 'social.connect'}}</h5>-->
+                    <h5 class="footer-info-heading">LET'S GET SOCIAL</h5>
+                    {{> components/common/social-links}}
+                </article>
+                
+                <article class="footer-info-col footer-mobile-limited footer-info-col--small" data-section-type="storeInfo">
+                    <h5 class="footer-info-heading footer-store-name">{{settings.store_name}}</h5>
+                    <address>{{nl2br settings.address}}</address>
+                    <address>Our Sales office is ADA compliant with easy wheelchair accessibility.</address>
+                    <img width="93" height="93" class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/wheelchairandperson-icon.png" alt="wheelchair" id="wchair">
+                    <!--{{#if settings.phone_number}}
+                        <div class="footer-info-phone">
+                            <i class="icon" aria-hidden="true">
+                                <svg><use xlink:href="#icon-phone" /></svg>
+                            </i>
+                            <a href="tel:{{settings.phone_number}}">{{settings.phone_number}}</a>
+                        </div>
+                    {{/if}}-->
+                    <a href="tel:1-800-444-3563">1-800-444-3563 Toll Fee</a><br/>
+                    <a href="tel:1-772-919-8700">1-772-919-8700 Outside US</a>
+                </article>
+                </div>
+                
+            </div>   
+        </div>
+        
+        <div class="col-md-4 col-sm-4 col-xs-12 authorize-part">
+            <div class="authorize-logo">
+                <a href="#" class="authorize-footer"><img data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/authorized.png?t=1572918559&_ga=2.29670971.529143454.1572831120-2022119561.1571639426" alt="Verified Authorized Net" width="113" height="123" class="lazyload" src="{{cdn 'img/loading.svg'}}" /></a>
+            </div>
+            <p class="footer-cwr-p">CWR is recognized as a leader in providing the most effective filtration systems to individuals with special health disorders such as cancer, compromised immune systems and multiple chemical sensitivities. Our custom designed air and water filtration systems are recommended by leading environmental doctors, nutritionists, and holistic M.D.'s throughout the United States.</p>
+            <div class="link-authorize" style="display:none">
+                <a href="https://apply.timepayment.com/about-financing/?easyapply=1.0.0&dealercode=061CW&id=&apptype=C%2CB&applicationurl=https%3A%2F%2Ftimepaymentcorp.biz%2Fldaweb%2Fdefault.aspx&x=211&y=38">APPLY FOR FINANCING</a>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="footer-copyright">
+        <p>Copyright © 2016 CWR Clean Water Revival, Inc. All rights reserved.</p>
+    </div>
+    
+    <a class="write-rev-btn" href="/write-a-review/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M64 0C28.7 0 0 28.7 0 64V352c0 35.3 28.7 64 64 64h96v80c0 6.1 3.4 11.6 8.8 14.3s11.9 2.1 16.8-1.5L309.3 416H448c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64z"></path></svg> Write a Review</a>
+    {{#or (if template_file "!=" "pages/product")}}
+    <div id="stamped-custom-count" style="display: none;">
+        <div id="stamped-main-widget" data-widget-style="standard"  data-title="Customer Reviews" data-style-color-title="#2f2f2b" data-style-color-text="#2f2f2b" data-style-color-link="#2f2f2b" data-fill-empty="true" data-random="? string:Customer Reviews ?" data-product-image="true"></div>
+    </div>
+    {{/or}}
+</footer>
+<script>
+function myFunction() {
+  var x = document.getElementById("myLinks");
+  if (x.style.display === "block") {
+    x.style.display = "none";
+  } else {
+    x.style.display = "block";
+  }
+}
+$(document).ready(function() {
+    $(".home-nav-link").click(function(){
+        document.location.href = "/";
+    });
+});
+</script>
+<style>
+#wchair {
+    display: block;
+    margin: 0 0 1rem 4.3rem;
+    width: 40%;
+}
+</style>
+<!-- Start of LiveChat (www.livechat.com) code -->
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      window.__lc = window.__lc || {};
+      window.__lc.license = 2257381;
+      ;(function(n,t,c){
+        function i(n){
+          return e._h?e._h.apply(null,n):e._q.push(n)
+        };
+        var e={
+          _q:[],
+          _h:null,
+          _v:"2.0",
+          on:function(){i(["on",c.call(arguments)])},
+          once:function(){i(["once",c.call(arguments)])},
+          off:function(){i(["off",c.call(arguments)])},
+          get:function(){
+            if(!e._h) throw new Error("[LiveChatWidget] You can't use getters before load.");
+            return i(["get",c.call(arguments)])
+          },
+          call:function(){i(["call",c.call(arguments)])},
+          init:function(){
+            var n=t.createElement("script");
+            n.async=!0,n.type="text/javascript",
+            n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)
+          }
+        };
+        !n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e
+      }(window,document,[].slice))
+    }, 10000); // 10 seconds delay
+  });
+</script>
+<noscript>
+  <a href="https://www.livechat.com/chat-with/2257381/" rel="nofollow">Chat with us</a>,
+  powered by <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a>
+</noscript>
+<!-- End of LiveChat code -->
+
+
+
+
+

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ locale_name }}">
+    <head>
+          <!-- 1. MODIFIED TITLE: Adds " - Page X" to the title if on page 2+ -->
+        <title>
+            {{ head.title }}
+            {{#if pagination.blog.current}}
+                {{#if pagination.blog.current '>' 1}} - Page {{ pagination.blog.current }}{{/if}}
+            {{/if}}
+        </title>
+        {{#if template_file '==' 'pages/home'}}
+        
+            <!-- Splide CSS -->
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/css/splide.min.css">
+             <!-- Splide JS -->
+            <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4/dist/js/splide.min.js"></script>
+
+        {{/if}}
+        {{{ resourceHints }}}
+        {{{ head.meta_tags }}}
+        
+        {{#if page_type '===' 'blog_post' }}
+        <meta property="og:image:alt" content="{{ head.title }}" />
+        {{/if}}
+
+        <!-- 2. MODIFIED DESCRIPTION: Adds page number to description on pages 2+ -->
+        {{#if page_type '===' 'blog'}}
+            {{#if pagination.blog.current '>' 1}}
+                 {{!-- Description for Page 2, 3, etc. --}}
+                 <meta name="description" content="Discover how CWREnviro.com's advanced filtration systems provide clean air and water - Page {{ pagination.blog.current }}">
+            {{else}}
+                 {{!-- Description for Main Page 1 --}}
+                 <meta name="description" content="Discover how CWREnviro.com's advanced filtration systems provide clean air and water for individuals with health challenges. Trusted by experts">
+            {{/if}}
+        {{/if}}
+
+        {{{ head.config }}}
+        {{#block "head"}} {{/block}}
+
+        <link href="{{ head.favicon }}" rel="shortcut icon">
+
+        <link rel="stylesheet" href=" https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+        <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+        <link rel="prefetch" href="/" as="document">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+
+        <script>
+            {{!-- Change document class from no-js to js so we can detect this in css --}}
+            document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+        </script>
+        {{!-- Load Lazysizes script ASAP so images will appear --}}
+        <script>
+            {{!-- Only load visible elements until the onload event fires, after which preload nearby elements. --}}
+            window.lazySizesConfig = window.lazySizesConfig || {};
+            window.lazySizesConfig.loadMode = 1;
+        </script>
+        <!--<script id='script' src="https://checkout-sandbox.getbread.com/bread.js" data-api-key="f1da1860-cdc2-4f3b-b28f-0be5cb5a8ce3"></script>-->
+        <!--<script src="https://checkout.getbread.com/bread.js" data-api-key="f1da1860-cdc2-4f3b-b28f-0be5cb5a8ce3"></script>-->
+
+        <script async src="{{cdn 'assets/dist/theme-bundle.head_async.js'}}"></script>
+
+        {{ getFontsCollection }}
+        {{{stylesheet '/assets/css/theme.css'}}}
+        <style>
+            .visuallyhidden-title {
+                border: 0 none;
+                clip: rect(0px, 0px, 0px, 0px);
+                height: 1px;
+                margin: -1px;
+                overflow: hidden;
+                padding: 0;
+                position: absolute;
+                width: 1px; 
+            }
+            div#bread-checkout-btn a {
+                padding: 0.15rem 1rem;
+                display: block;
+            }
+            .blog.full-post li.socialLinks-item.socialLinks-item--pinterest {
+                margin-left: -6px;
+            }
+            @media screen and (max-width: 1500px){
+                div#bread-checkout-btn a{
+                    font-size: 14px;
+                }
+            }
+            @media screen and (max-width: 812px){
+                .productView.row section.productView-details .form-action a.button.button--secondary.dropdown-menu-button, .productView.row section.productView-details .form-action input#form-action-addToCart {
+                
+                        padding: 3% 5%;
+                        margin-bottom: 1.5rem;
+                }
+                #bread-checkout-btn{
+                        width: 100% !important;
+                        margin: auto;
+                        margin-top: 1rem;
+                        height: 49px !important;
+                }
+                div#bread-checkout-btn a {
+                    font-size: 14px;
+                    display: block;
+                    padding: 0.2rem 1rem;
+                }
+                .productView.row form.form.form-wishlist.form-action {
+                    width: 241px !important;
+                    float: unset !important;
+                    padding: 0.2rem 0;
+                }
+                .productView.row section.productView-details .form-action input#form-action-addToCart {
+                    margin: 0 auto 1rem !important;
+                    width: 241px !important;
+                }
+            }
+            {{#if product.sku "==" "RF-IMPB2BE"}}
+            .productV-modal{
+                display: flex;
+                justify-content: center;
+                text-align: center;
+                background-color: rgba(0,0,0,.5);
+            }
+            .pop-sku-relative {
+                background: #fff;
+            }
+            .productV-modal .pop-sku-content {
+                padding: 6rem 4rem;
+                background: #fff;
+                border-radius: 0;
+                position: relative;
+                background-image: url(https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/water-bg-2-.png?t=1698386216);
+                background-size: cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 16px;
+                background-position: center;
+                padding: 5.5rem 5rem;
+                flex-direction: column;
+            }
+            .productV-modal .pop-sku-content a {
+                font-size: 16px;
+                color: #fff;
+                text-decoration: underline;
+                text-underline-offset: 10px;
+                margin-top: 1rem;
+                display: flex;
+                align-items: center;
+                font-family: 'Roboto';
+            }
+            .productV-modal h2 {
+                text-align: center;
+                color: #fff;
+                margin: 0;
+                text-transform: uppercase;
+                font-family: 'Roboto';
+            }
+            
+            .productView-close {
+                top: -9px;
+                right: 8px;
+                color: #fff;
+                font-weight: 400;
+                font-size: 36px;
+            }
+            
+            @media screen and (max-width: 550px){
+                .productV-modal .pop-sku-content {
+                    padding: 5rem 2rem;
+                }
+                .productV-modal h2{
+                    font-size: 25px;
+                }
+            }
+            {{/if}}
+            
+            .body.write-review-body form#new-review-form_{
+             display: block !important;
+            }
+            
+            .body.write-review-body .stamped-header, .body.write-review-body ul.stamped-tabs {
+                display: none !important;
+            }
+            
+            .body.write-review-body div#stamped-reviews-tab, .body.write-review-body  .stamped-reviews-filter {
+                display: none !important;
+            }
+            
+            .body.write-review-body .page-heading {
+                margin-bottom: 0;
+                text-align: center;
+            }
+            
+            .body.write-review-body  #stamped-main-widget {
+                margin: 0;
+            }
+        </style>
+        {{{head.scripts}}}
+
+        {{~inject 'themeSettings' theme_settings}}
+        {{~inject 'genericError' (lang 'common.generic_error')}}
+        {{~inject 'maintenanceMode' settings.maintenance}}
+        {{~inject 'urls' urls}}
+        {{~inject 'secureBaseUrl' settings.secure_base_url}}
+        {{~inject 'cartId' cart_id}}
+        {{~inject 'template' template}}
+        
+        {{#if page_type '===' 'product'}}
+            {{> components/common/facebook-like}}
+        {{else if page_type '===' 'blog' }}
+            {{> components/common/facebook-like}}
+        {{else if page_type '===' 'blog_post' }}
+            {{> components/common/facebook-like}}
+        {{/if}}
+
+        <script>
+            var theme_settings = {
+                show_fast_cart: {{theme_settings.show_fast_cart}},
+                linksPerCol: {{theme_settings.nav-links-per-col}},
+            };
+        </script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+        <script>
+            $( document ).ready(function() {
+                var lastScrollTop = 0;
+                $(window).scroll(function(event){
+                var st = $(this).scrollTop();
+
+                if(st===0){
+                    $(".sticky").attr("style", "position:relative;" );
+                }
+                if (st > lastScrollTop){
+                    // console.log("downscroll code");
+                    $(".sticky").attr("style", "position:fixed; width: 100%; z-index: 999; top: 0;" );
+                } else {
+                    
+                }
+                lastScrollTop = st;
+                });
+             });
+    
+
+        </script>   
+        
+        <script>
+        /*    $(window).scroll(function(){
+              
+              var sticky = $('.sticky'),
+                  scroll = $(window).scrollTop();
+
+              if (scroll >= 200) {
+                  sticky.addClass('sticky-fixed');
+              
+              } else {
+                  sticky.removeClass('sticky-fixed  ');
+              
+              }
+          }); */
+        </script>
+        
+        <!-- Preload the CSS file -->
+        <link rel="preload" href="https://cdn1.stamped.io/files/widget.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" type="text/css" href="https://cdn1.stamped.io/files/widget.min.css"></noscript>
+        
+        <!-- Load the JavaScript file asynchronously -->
+        <script async onload="myInit()" type="text/javascript" src="https://cdn1.stamped.io/files/widget.min.js"></script>
+        
+        
+    </head>
+    <body {{#if template_file '==' 'pages/product'}}onload="loadPop()"{{/if}}>
+        <svg data-src="{{cdn 'img/icon-sprite.svg'}}" class="icons-svg-sprite"></svg>
+
+        {{~#and settings.privacy_cookie settings.is_eu_ip_address}}
+            {{> components/common/cookie}}
+        {{/and}}
+
+        {{> components/common/header }}
+        {{> components/common/body }}
+        {{> components/common/footer }}
+        
+        <style>
+            .modalPop {
+              display: none; /* Hidden by default */
+              position: fixed; /* Stay in place */
+              z-index: 1; /* Sit on top */
+              left: 0;
+              top: 0;
+              width: 100%; /* Full width */
+              height: 100%; /* Full height */
+              overflow: auto; /* Enable scroll if needed */
+              background-color: rgb(0,0,0); /* Fallback color */
+              background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            }
+            
+            /* Modal Content/Box */
+            .modal-contentPop {
+              background-color: #fefefe;
+              margin: 15% auto; /* 15% from the top and centered */
+              padding: 20px;
+              border: 1px solid #888;
+              width: 80%; /* Could be more or less, depending on screen size */
+            }
+            
+            /* The Close Button */
+            .closePop {
+              color: #aaa;
+              float: right;
+              font-size: 28px;
+              font-weight: bold;
+            }
+            
+            .closePop:hover,
+            .closePop:focus {
+              color: black;
+              text-decoration: none;
+              cursor: pointer;
+            }
+            
+            #myModalPop {
+                z-index: 9999;
+            }
+            #myModalPop .modal-contentPop {
+                width: 45%;
+                text-align: center;
+            }
+            #myModalPop .modal-contentPop .promo-code-message h3:last-child {
+                margin-top: 2% !important;
+            }
+            #myModalPop .modal-contentPop .promo-code-message h3:first-child {
+                margin-top: 2% !important;
+                margin-bottom: 0 !important;
+            }
+            #myModalPop .modal-contentPop .promo-code-message h3 {
+                font-weight: 700 !important;
+                font-size: 30px;
+            }
+            #myModalPop .modal-contentPop .promo-code-message h3 strong {
+                font-weight: 900 !important;
+                color: #00b1ff;
+            }
+        </style>
+
+        <!-- The Modal -->
+       <!-- <div id="myModalPop" class="modalPop">
+        
+          <!-- Modal content -->
+      <!--    <div class="modal-contentPop">
+            <span class="closePop">&times;</span>
+            <div class="promo-code-message">
+                <h3>Use code <strong>SCHOOL2020</strong></h3>
+                <h3>at checkout for 15% off</strong></h3>
+            </div>
+          </div>
+        
+        </div> -->
+        <!--
+        <script>
+            // Get the modal
+            var modal = document.getElementById("myModalPop");
+            
+            // Get the button that opens the modal
+            if($(".productView-title").length){
+                var productName = document.getElementById("getPopTitle").textContent;
+            }
+            // Get the <span> element that closes the modal
+            var span = document.getElementsByClassName("closePop")[0];
+            
+            function loadPop() {
+              if ( typeof productName !== 'undefined' ) {
+                 if( productName == "CWR's Rechargeable Personal Air Purifier" ) {
+                    modal.style.display = "block";
+                 }
+              }
+            }
+            
+            // When the user clicks on <span> (x), close the modal
+            span.onclick = function() {
+              modal.style.display = "none";
+            }
+            
+            // When the user clicks anywhere outside of the modal, close it
+            window.onclick = function(event) {
+              if (event.target == modal) {
+                modal.style.display = "none";
+              }
+            }
+        </script>
+        -->
+
+        <script>window.__webpack_public_path__ = "{{cdn 'assets/dist/'}}";</script>
+        <script src="{{cdn 'assets/dist/theme-bundle.main.js'}}"></script>
+        <script>
+            {{!-- Exported in app.js --}}
+            window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+        </script>
+        
+<!--        
+       <script> 
+            (function e(){var e=document.createElement("script");e.type="text/javascript",e.async=true,e.onload=myInit,e.src="//cdn-stamped-io.azureedge.net/files/widget.min.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)})();
+
+            function myInit(){     
+               StampedFn.init({ 
+                  apiKey: 'pubkey-3oQbCyU5b1WvfTtVj1eNkj5wdef3D8', // replace include # (hash)
+                  storeUrl: 'www.cwrenviro.com' // replace include # (hash), without https:// (e.g. www.domain.com)
+               });
+            } 
+        </script>
+-->
+    {{#or (if template_file "!=" "pages/product")}}
+        <script>
+        function addEventListenerStamped(el, eventName, handler) { 
+            if (el.addEventListener) { el.addEventListener(eventName, handler); }
+            else { el.attachEvent('on' + eventName, function () { handler.call(el); }); } 
+        }
+
+        // Listening for reviews widget loaded event
+        addEventListenerStamped(document, 'stamped:reviews:loaded', function(e) {
+            var count = $('#stamped-custom-count .stamped-container').attr('data-count');
+            var reviews = $('#label_reviews #count-rev');
+            var str = '';
+            if(count < 1 ){
+                str  = '( No ratings yet )';	
+            }else{
+                str = ''+ count +' Verified Reviews';
+            }
+            reviews.text(str);
+        });
+        </script>
+    {{/or}}
+        {{{footer.scripts}}}
+    </body>
+    <style>
+        #bread-checkout-btn{
+            display:none !important;
+        }
+    </style>
+</html>

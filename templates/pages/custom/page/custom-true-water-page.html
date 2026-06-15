@@ -1,0 +1,67 @@
+{{#partial "page"}}
+<style>
+    .true-water-content h1 {
+        text-align: center;
+        font-size: 70px;
+        color: #333;
+        margin: 5rem 0 3rem;
+        font-weight: 400;
+    }
+    html body #stamped-main-widget .stamped-container .stamped-header .stamped-summary-actions {
+        display: block !important;
+    }
+</style>
+<div class="true-water-content" {{page.title}}>
+<h1>Reviews</h1>
+    <main class="page">
+    
+        <div class="page-content bc-content" style="margin: 5rem auto !important; width: 85%;">
+            <div id="stamped-main-widget" data-widget-style="standard"  data-title="Customer Reviews" data-style-color-title="#2f2f2b" data-style-color-text="#2f2f2b" data-style-color-link="#2f2f2b" data-fill-empty="true" data-random="? string:Customer Reviews ?" data-product-image="true"></div>
+            
+            {{!-- <div id="stamped-reviews-widget" data-widget-type="full-page" ></div> --}}
+                <div id="data-counter" style="display: none;">331 Verified Reviews</div>
+        </div>
+    
+    </main>
+    
+</div>
+
+{{/partial}}
+
+<script type="text/javascript">function myInit(){ StampedFn.init({ apiKey: 'pubkey-qtt8hi0096543O26qwK9fWz4O8FZPS', sId: '111463' }); }</script>
+<script async onload="myInit()" type="text/javascript" src="https://cdn1.stamped.io/files/widget.min.js"></script>
+<link rel="stylesheet" type="text/css" href="//cdn-stamped-io.azureedge.net/files/widget.min.css">
+
+<script type="module">document.addEventListener("touchstart", function(){});</script>
+<script type="text/javascript">
+function addEventListenerStamped(el, eventName, handler) { 
+   if (el.addEventListener) { el.addEventListener(eventName, handler); }
+   else { el.attachEvent('on' + eventName, function () { handler.call(el); }); } 
+}
+
+addEventListenerStamped(document, 'stamped:reviews:loaded', function(e) {
+  console.log(e);
+});
+      //  StampedFn.reloadUGC();  
+//document.addEventListener("DOMContentLoaded", function(){
+    // location.reload();
+   // setTimeout(function(){
+        StampedFn.reloadUGC();  
+        
+    //}, 100);
+//});
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        setTimeout(function(){
+            $("#data-counter").text($("#stamped-main-widget .stamped-container").attr('data-count'));
+        }, 1000);
+    });
+</script>
+{{> layout/base}}
+{{#if template_file '==' 'pages/custom/page/custom-true-water-page'}}
+<script>
+    console.log("Testing");
+</script>
+{{/if}}
+

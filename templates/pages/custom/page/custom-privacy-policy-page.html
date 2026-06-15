@@ -1,0 +1,29 @@
+{{#partial "page"}}
+<h1 class="page-heading visuallyhidden-title">Privacy Policy</h1>
+<div class="privacy-policy-header">
+    <img src="{{cdn 'assets/img/privacypolicy.png'}}" alt="Privacy Policy">
+</div>
+
+<div class="privacy-policy-content">
+
+    <main class="page">
+    
+        <div class="page-content bc-content">
+            
+
+            {{#replace '%%Syndicate%%' page.content}}
+                {{> components/page/rss_feed}}
+            {{else}}
+                {{{page.content}}}
+            {{/replace}}
+        
+                
+        </div>
+    
+    </main>
+    
+</div>
+
+{{/partial}}
+
+{{> layout/base}}

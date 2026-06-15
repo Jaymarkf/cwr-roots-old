@@ -1,0 +1,1404 @@
+---
+products:
+    new:
+        limit: {{theme_settings.homepage_new_products_count}}
+    featured:
+        limit: {{theme_settings.homepage_featured_products_count}}
+    top_sellers:
+        limit: {{theme_settings.homepage_top_products_count}}
+carousel: {{theme_settings.homepage_show_carousel}}
+blog:
+    recent_posts:
+        limit: {{theme_settings.homepage_blog_posts_count}} 
+---
+
+{{#partial "page"}}
+<!--<script src="https://checkout.getbread.com/bread.js" data-api-key="f1da1860-cdc2-4f3b-b28f-0be5cb5a8ce3"></script>-->
+
+<!--live chat backup script please do not remove -->
+<!--https://bigcommerce.livechatinc.com/api/v1/script/eca14c70-29b8-4590-a323-780bd1f13a1f/widget.js-->
+
+  
+    {{#each shipping_messages}}
+        {{> components/common/alert-info message}}
+    {{/each}}
+
+{{/partial}}
+
+{{#partial "hero"}}
+    {{{region name="home_below_menu"}}}
+    {{#if carousel}}
+        {{> components/carousel arrows=theme_settings.homepage_show_carousel_arrows}}
+    {{/if}}
+
+
+    {{#if banners.top}}
+    <div class="banners" data-banner-location="top">
+        {{#each (limit banners.top_metadata 1)}}
+        <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-banner-id="{{this.banner-name}}">
+            <div data-event-type="promotion-click">
+                {{{this.content}}}
+            </div>
+        </div>
+        {{/each}}
+    </div>
+    {{/if}}
+
+    {{{snippet 'home_content'}}}
+
+    {{{region name="home_below_carousel"}}}
+
+{{/partial}}
+
+{{#partial "page"}}
+    <!--{{#each shipping_messages}}
+        {{> components/common/alert-info message}}
+    {{/each}}-->
+
+    <!--<section class="delayed-section">
+        <div class="delayed-message">
+            <p>Due to unprecedented demand shipping may be delayed. We will ship as soon as possible. Thank you.</p>
+        </div>
+    </section>-->
+    {{!-- PODCAST --}}
+    {{#if (lang 'display_it') '==' 'yes'}}
+            <div class="podcast-banner">
+                            <a href="/info-center/whole-house-questionnaire-2" style="margin-right:24px;">
+                                <img src="{{cdn 'img/loading.svg'}}" style="max-width:145px;" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/starburst-button.png?t=1775544185" class="lazyload" alt="get help?"> 
+                            </a>
+                            <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/image-2-2x.png?t=1762326653" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/image-2-2x.png?t=1762326653" class="img-podcast lazyloaded" alt="podcast CWR">
+                            <div class="podcast-blurb">
+                                <span class="podcast-title">Is Your Water Harming Your Brain?</span>
+                                <span class="podcast-sub-title">How Toxins in Tap Water Could Contribute to Alzheimer’s With Dr. Roy Speiser</span>
+                            </div>
+                            <a class="podcast-url-banner" href="https://podcasts.apple.com/us/podcast/is-your-water-harming-your-brain-how-toxins-in-tap/id1794175433?i=1000727319386">
+                                <div class="play"></div>
+                                Listen on Apple Podcast
+                            </a>
+                    </div>
+        <style>
+        .podcast-banner{
+            background-color: #FFFF05;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding-top: 27px;
+            padding-bottom: 27px;
+        }
+        .podcast-blurb{
+            display:flex;
+            flex-direction:column;
+        }
+        .podcast-banner .img-podcast{
+            max-width: 80px;
+            margin-right: 2rem;
+        }
+        
+        .podcast-banner .podcast-title{
+            font-size: 28px;
+            color: #06028c;
+            font-weight: 700;
+            font-family: 'Roboto';
+        }
+        @media(max-width:800px){
+            .podcast-banner{
+                padding-top:8px;
+                padding-bottom:8px;
+                padding-left:45px;
+                padding-right:45px;
+                justify-content:center;
+            }
+            .podcast-url-banner{
+                margin-left:0 !important;
+                margin-top:8px;
+            }
+            .podcast-banner .podcast-title{
+                font-size:22px;
+                text-align:center;
+            }
+            .podcast-banner .podcast-sub-title{
+                font-size:15px;
+            }
+            .podcast-banner .img-podcast{
+                margin-right:8px;
+            }
+            .podcast-blurb{
+                width:calc(100% - 110px);
+            }
+        }
+        @media(max-width:680px){
+            .podcast-blurb{
+                width:80%;
+            }
+            .podcast-banner{
+                padding-left:10px;
+                padding-right:10px;
+                padding-top:8px;
+                padding-bottom:8px;
+            }
+            .podcast-banner .podcast-title,.podcast-banner .podcast-sub-title{
+                text-align:center !important;
+            }
+            .podcast-banner .img-podcast{
+                margin-right:8px !important;
+                margin-bottom:0px;
+            }
+            .podcast-banner .podcast-url-banner{
+                margin-left:0px !important;
+                margin-bottom:10px;
+            }
+            .podcast-banner .podcast-sub-title{
+                font-size: 15px;
+            }
+        }
+        .podcast-banner .podcast-sub-title{
+            font-size: 16px;
+            color: #06028c;
+            font-family: 'Roboto';
+            font-weight: 600;
+        }
+        @media(max-width:550px){
+            .podcast-banner{
+                padding-left:20px;
+                padding-right:20px;
+            }
+            .img-podcast{
+                display:none !important;
+            }
+            .podcast-blurb{
+                width:75%;
+            }
+            .podcast-banner .img-podcast{
+                margin-right:8px !important;
+                margin-bottom:0px !important;
+            }
+            .podcast-banner .podcast-url-banner{
+                padding:10px 14px !important;
+            }
+        }
+        @media(max-width:512px){
+            .podcast-title{
+                font-size:18px !important;
+            }
+            .podcast-sub-title{
+                font-size:14px !important;
+            }
+        }
+        @media(max-width:428px){
+            .podcast-title{
+                font-size:17px !important;
+            }
+            .podcast-blurb{
+                width:73% !important;
+            }
+        }
+        
+        .podcast-banner .podcast-url-banner{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #06028c;
+            color: white;
+            border-radius: 100px;
+            padding: 16px 20px;
+            margin-left: 2rem;
+            font-family: 'Roboto';
+            font-size: 16px;
+            border: 2px solid white;
+            margin-bottom:0;
+        } 
+            
+        .play {
+               --size: 15px;
+            margin-right: 1rem;
+            margin-left: 0.3rem;
+            width: var(--size);
+            height: var(--size);
+            background: white;
+            clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+            transition: transform .12s ease, box-shadow .12s ease;
+        }
+        
+        .play:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+        }
+        </style>
+    {{/if}}
+    {{!-- END OF PODCAST --}}
+    
+    
+    
+    {{> components/products/custom-featured}}
+    
+        <div class="video-custom-container" style="margin-bottom:60px;display:flex;">
+           <div class="col-left-video">
+               <h3>Guides to Healthier Home Water and Air Quality</h3>
+               <span>Watch expert videos on improving  your home's water and air quality, featuring solutions and insights from Dr. Speiser of CWR Enviro.</span>
+                <a href="https://www.youtube.com/@cleanwaterrevival4986/shorts" class="pbtn">VIEW MORE VIDEOS</a>
+                <div class="video-nav-buttons" style="margin-top:20px;">
+                        <button id="prev-video" class="pbtn"><svg><use xlink:href="#icon-chevron-left"></use></svg></button>
+                        <button id="next-video" class="pbtn"><svg><use xlink:href="#icon-chevron-right"></use></svg></button>
+                </div>
+           </div>   
+           <div class="col-right-video">
+                <div class="video-grid">
+                      <div class="video-thumb" data-video="https://www.youtube-nocookie.com/embed/cPHcis7R2l4">
+                        <div class="video-ratio">
+                          <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/group-296.png?t=1772594925" alt="Play video" />
+                        </div>
+                        <div class="btn-video">
+                            <span class="bot-text-video">What's Really in Your Home's Air?</span>
+                            <a class="bot-text-link" href="tel: 8800-444-3563">Call 800-444-3563 <svg><use xlink:href="#icon-arrow-right-custom"></use></svg></a>
+                        </div>
+                      </div>
+                
+                      <div class="video-thumb" data-video="https://www.youtube-nocookie.com/embed/V3oPK_Px34o">
+                        <div class="video-ratio">
+                          <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/group-297.png?t=1772594922" alt="Play video" />
+                        </div>
+                         <div class="btn-video">
+                            <span class="bot-text-video">Your Water Report Is The Blueprint</span>
+                            <a class="bot-text-link" href="/info-center/whole-house-questionnaire-2">Find Out What's in Your Water <svg><use xlink:href="#icon-arrow-right-custom"use></svg></a>
+                        </div>
+                      </div>
+                
+                      <div class="video-thumb" data-video="https://www.youtube-nocookie.com/embed/69SMB1fIwXM">
+                        <div class="video-ratio">
+                          <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/group-266.png?t=1772594928" alt="Play video" />
+                        </div>
+                        <div class="btn-video">
+                            <span class="bot-text-video">Why Basic Filters May Not Remove PFAS and Other Tap Water Toxins</span>
+                            <a class="bot-text-link" href="/shop-products/crown-water-filter-series/">Shop CWR Water Filters <svg><use xlink:href="#icon-arrow-right-custom"></use></svg></a>
+                        </div>
+                      </div>
+                
+                      <div class="video-thumb" data-video="https://www.youtube-nocookie.com/embed/lgT2pH1rEWE">
+                        <div class="video-ratio">
+                          <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/group-262.png?t=1772594941" alt="Play video" />
+                        </div>
+                         <div class="btn-video">
+                            <span class="bot-text-video">Not All Filters Are Equal: What Your Water Report Is Telling You</span>
+                            <a class="bot-text-link" href="/info-center/whole-house-questionnaire-2">Get Your Home Water Tested <svg><use xlink:href="#icon-arrow-right-custom"></use></svg></a>
+                        </div>
+                      </div>
+                
+                      <div class="video-thumb" data-video="https://www.youtube-nocookie.com/embed/QNM-XO5nV6w">
+                        <div class="video-ratio">
+                          <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/group-265.png?t=1772594933" alt="Play video" />
+                        </div>
+                         <div class="btn-video">
+                            <span class="bot-text-video">Would You Drink Chlorine? What's Really in Your Tap Water</span>
+                            <a class="bot-text-link" href="/info-center/whole-house-questionnaire-2">Find Out What's in Your Water <svg><use xlink:href="#icon-arrow-right-custom"></use></svg></a>
+                        </div>
+                      </div>
+                      
+                      <div class="video-thumb" data-video="https://www.youtube-nocookie.com/embed/WrV3Z_VrBUM">
+                        <div class="video-ratio">
+                          <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/group-264.png?t=1772594937" alt="Play video" />
+                        </div>
+                         <div class="btn-video">
+                            <span class="bot-text-video">PFAS, Heavy Metals, and Other Hidden Contaminants in Your Water</span>
+                            <a class="bot-text-link" href="/shop-products/crown-water-filter-series/">Get Clean Water Today <svg><use xlink:href="#icon-arrow-right-custom"></use></svg></a>
+                        </div>
+                      </div>
+                      
+                      <div class="video-thumb" data-video="https://www.youtube-nocookie.com/embed/5KUlfXCcipQ">
+                        <div class="video-ratio">
+                          <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/group-260.png?t=1772594945" alt="Play video" />
+                        </div>
+                         <div class="btn-video">
+                            <span class="bot-text-video">Benefits of Ceramic Gravity Filters for Clean Driking Water</span>
+                            <a class="bot-text-link" href="/survival-preparedness-equipment/preparedness-equipment-survival">Shop Gravity Filters <svg><use xlink:href="#icon-arrow-right-custom"></use></svg></a>
+                        </div>
+                      </div>
+                </div>
+            </div>
+        </div>
+          <!-- SLICK LINKS -->
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+          <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+          <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    
+          <style>  
+          .video-nav-buttons{
+              display:flex;
+              gap:10px;
+              align-items:center;
+              margin-top:10px;
+          }
+              #prev-video,#next-video{
+                  width:48px;
+                  height:48px;
+                  background-color:#07038C;
+                  border-radius:100%;
+                  
+                
+              }
+            #prev-video svg,#next-video svg{
+                 fill:white;     
+                 width:48px;
+                 height:48px;
+            }
+              .video-custom-container{
+                  /*display:flex;*/
+                  max-width:90%;
+                  margin:0 auto;
+              }
+             
+              .video-custom-container .slick-track{
+                  display:flex !important;
+              }
+              .video-custom-container .video-ratio{
+                  height:100%;
+              }
+              .video-custom-container .slick-prev{
+                  left:11px !important;
+                  top:42% !important;
+              }
+              .video-custom-container .slick-next{
+                  right:11px !important;
+                  top:42% !important;
+              }
+              .video-custom-container .slick-prev::before,.video-custom-container .slick-next::before{
+                  font-size:35px;
+              }
+              .video-custom-container .slick-slide img{
+                  height:100%;
+                  object-fit:cover;
+              }
+              .video-custom-container .video-thumb{
+                  margin:0 7px;
+              }
+              @media(min-width:801px){
+               .video-custom-container .slick-list{
+                 padding-left:0 !important;
+                }
+              }
+              .video-custom-container .video-ratio{
+                  height:650px;
+                  position:relative;
+                  border-radius:22px;
+                  overflow:hidden;
+              }
+              @media(max-width:1600px){
+                  .video-custom-container .video-ratio{
+                      height:58vh;
+                      max-height:480px;
+                  }
+              }
+              @media(max-width:550px){
+                  .video-nav-buttons{
+                      display:none !important;
+                  }
+              }
+              .col-left-video{
+                  width:25%;
+                  padding-right:15px;
+              }
+              .col-right-video{
+                  width:75%;
+              }
+              .col-left-video h3{
+                  color:#07038C;
+                  font-size:40px;
+                  font-family:'Barlow',sans-serif;
+                  font-weight:bold;
+                  line-height:50px;
+                  margin-top:0;
+              }
+              
+              @media(max-width:1100px){
+                  .col-left-video h3{
+                      font-size:32px;
+                      line-height:38px;
+                  }
+                  .col-left-video span{
+                      font-size:16px;
+                      line-height:24px;
+                  }
+                  .pbtn{
+                   font-size:15px;   
+                  }
+              }
+              @media(max-width:550px){
+                  .col-left-video h3{
+                        font-size: 26px !important;
+                        line-height: 32px !important;
+                  }
+                  .col-left-video span{
+                      font-size: 14px !important;
+                      line-height: 26px !important;
+                  }
+                  .col-left-video a{
+                      margin-top:5px !important;
+                  }
+                  .video-custom-container .col-left-video{
+                      margin-bottom:10px !important;
+                  }
+                  
+                  .video-custom-container .slick-prev::before, .video-custom-container .slick-next::before{
+                      font-size:40px !important;
+                      color:#0623ab !important;
+                  }
+                  
+              }
+              .col-left-video span{
+                  font-size:20px;
+                  font-family:'Roboto',Sans-Serif;
+                  color:#151515;
+                  line-height:28px;
+              }
+              .col-left-video a{
+                  font-size:20px;
+                  color:#151515;
+                  font-family:'Roboto',sans-serif;
+                  font-weight:bold;
+                  margin-top:25px;
+              }
+              .pbtn{
+                  font-size:18px;
+                  font-weight:bold;
+                  font-family:'Roboto';
+                  color:#151515;
+                  display:flex;
+                  align-items:center;
+              }
+              .col-left-video a::before{
+                content: "";
+                display: block;
+                width: 20px;
+                height: 17px;
+                background-image: url('data:image/svg+xml;utf8,<svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L20 12L0 24V0Z" fill="%23ffffff"/></svg>');
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: 29%;
+                margin-right: 10px;
+                background-color: #ff0033;
+                padding: 3px;
+                border-radius: 6px;
+              }
+              
+               @media(max-width:800px){
+                  .video-custom-container{
+                      flex-direction:column;
+                  }
+                  .video-custom-container .col-left-video{
+                      width:100%;
+                      padding-right:0;
+                      margin-bottom:35px;
+                  }
+                  .video-custom-container .col-right-video{
+                      width:100%;
+                      
+                  }
+              }
+              
+              
+                .play-buttonz {
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  width: 50px;
+                  height: 50px;
+                  background: rgba(255 255 255 / 0.7);
+                  border-radius: 50%;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  z-index: 2;
+                }
+            
+                .play-buttonz::before {
+                  content: "";
+                  display: block;
+                  width: 20px;
+                  height: 24px;
+                  background-image: url('data:image/svg+xml;utf8,<svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L20 12L0 24V0Z" fill="%231A237E"/></svg>');
+                  background-repeat: no-repeat;
+                  background-size: contain;
+                }
+                
+                .btn-video{
+                    display:flex;
+                    flex-direction:column;
+                }
+                .btn-video .bot-text-video{
+                    color: #151515;
+                    font-family: 'Roboto',sans-serif;
+                    font-weight: bold;
+                    font-size: 18px;
+                    margin-top: 10px;
+                }
+                
+                .btn-video a{
+                    display: flex;
+                    align-items: center;
+                    font-size: 16px;
+                    color: #0339D9;
+                    font-weight: 600;
+                    margin-top: 10px;
+                }
+                .btn-video a svg{
+                        width: 15px;
+                        height: 15px;
+                        color: blue;
+                        fill: #063bd9;
+                        margin-left: 7px;
+                }
+                
+          </style>
+            <!-- SCRIPT -->
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+            const grid = jQuery('.video-grid');
+        
+            // Wait until container has width
+            const initSlick = () => {
+                grid.slick({
+                    slidesToShow: 1,
+                    mobileFirst:true,
+                    slidesToScroll: 1,
+                    arrows: true,
+                    dots: false,
+                    infinite: false,
+                    adaptiveHeight: true,
+                    centerMode: true,
+                    centerPadding: '10%',
+                    initialSlide: 0,
+                    swipe: true,
+                    touchMove: true,
+                    draggable: true,
+                    responsive: [
+    {
+        breakpoint: 1440,
+        settings: {
+            slidesToShow: 4,
+            centerMode: false, // remove left space
+            centerPadding: '0',
+            arrows:false,
+        }
+    },
+    {
+        breakpoint: 1200,
+        settings: {
+            slidesToShow: 4,
+            centerMode: false, // remove left space
+            centerPadding: '0',
+             arrows:false,
+        }
+    },
+    {
+        breakpoint: 990,
+        settings: {
+            slidesToShow: 2,
+            centerMode: false, // remove left space
+            centerPadding: '0',
+             arrows:false,
+        }
+    },
+    {
+        breakpoint: 680,
+        settings: {
+            slidesToShow: 2,
+            centerMode: false,
+            centerPadding: '0',
+            arrows:false,
+        }
+    }
+]
+                });
+        
+                // Force recalculation
+                setTimeout(() => grid.slick('setPosition'), 100);
+            };
+        
+            // If container hidden initially, wait a tick
+            if (grid.width() === 0) {
+                setTimeout(initSlick, 0);
+            } else {
+                initSlick();
+            }
+        
+            // Custom arrows
+            const prevBtn = document.getElementById('prev-video');
+            const nextBtn = document.getElementById('next-video');
+        
+            prevBtn.addEventListener('click', () => grid.slick('slickPrev'));
+            nextBtn.addEventListener('click', () => grid.slick('slickNext'));
+        
+            const updateArrowColors = () => {
+                const slickObj = grid.slick('getSlick');
+                const current = slickObj.currentSlide;
+                const total = slickObj.slideCount;
+                const slidesToShow = slickObj.options.slidesToShow;
+        
+                prevBtn.style.backgroundColor = current === 0 ? '#a6a3fa' : '#07038C';
+                nextBtn.style.backgroundColor = current >= total - slidesToShow ? '#a6a3fa' : '#07038C';
+            };
+        
+            updateArrowColors();
+            grid.on('afterChange', updateArrowColors);
+        
+            // Click-to-play YouTube
+            document.addEventListener('click', e => {
+                const thumb = e.target.closest('.video-thumb');
+                if (!thumb) return;
+        
+                const videoSrc = thumb.getAttribute('data-video');
+                const ratioBox = thumb.querySelector('.video-ratio');
+                ratioBox.innerHTML = '';
+        
+                const iframe = document.createElement('iframe');
+                iframe.src = videoSrc + "?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1";
+                iframe.width = "100%";
+                iframe.height = "100%";
+                iframe.frameBorder = "0";
+                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        
+                ratioBox.appendChild(iframe);
+            });
+        });
+        </script>
+        
+    
+    
+    {{> components/common/home-page-first-section}}
+
+    
+    {{> components/homepage/enviro-one}}
+    
+    
+    <section class="spotlight-section">
+          <div class="spotlight-content">
+            <span class="h2spotlight">Spotlight: Dr. Speiser’s Interview</span>
+            <p>
+              What if the water you drink every day is quietly impacting your brain health? 
+              In this powerful interview, Dr. Roy Speiser — a leading expert in water quality and environmental toxins — 
+              uncovers how pollutants like PFAs, heavy metals, and fluoride are linked to conditions such as Alzheimer’s.
+            </p>
+            <p>
+              Dr. Speiser shares practical steps for purifying your water, protecting your family, and safeguarding long-term cognitive function. 
+              This eye-opening conversation is a must-listen for anyone who cares about health and longevity.
+            </p>
+         {{#if (lang 'display_it') '==' 'yes'}}
+           <a id="podcast" class="podcast-video" href="https://podcasts.apple.com/us/podcast/is-your-water-harming-your-brain-how-toxins-in-tap/id1794175433?i=1000727319386" style="
+                background-color: white;
+                color: #444;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                border-radius: 100px;
+                width: max-content;
+                padding-right: 0;
+                font-family: 'Roboto',sans-serif;
+                font-weight: bold;
+                text-align: center;
+                width: 230px;
+                margin-right: auto;
+            ">
+                <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/podcast-iconhehe.png?t=1762331119" style="width: 42px;margin-right: 12px;">
+                Listen on Apple Podcast
+            </a>
+        {{/if}}
+          </div>
+        
+          <!-- Lazy Load YouTube -->
+          <div class="video-wrapper" data-id="YWgSCGFBA5w">
+            <img src="https://img.youtube.com/vi/YWgSCGFBA5w/maxresdefault.jpg" alt="Dr. Roy Speiser Interview - Toxic Water, Toxic Brain?">
+            <div class="play-button"></div>
+          </div>
+    </section>
+    
+    
+{{!--   ============================================================VIDEO SECTION SLIDER ========================================= --}}
+
+{{!--
+<section class="video-carousel" id="videos" style="display:none">
+  <div class="container"> 
+
+    <!-- Title -->
+    <h2 class="section-titlez">
+      WHY YOUR TAP WATER ISN'T AS SAFE AS YOU THINK
+    </h2>
+
+    <!-- Video carousel -->
+    <div class="video-grid">
+      <div class="video-thumb" data-video="https://www.youtube.com/embed/WrV3Z_VrBUM">
+        <div class="video-ratio">
+          <img src="https://store-hpj3g3yvwh.mybigcommerce.com/content/video-home/thumb-v1.png" alt="Play video" />
+        </div>
+      </div>
+
+      <div class="video-thumb" data-video="https://www.youtube.com/embed/lgT2pH1rEWE">
+        <div class="video-ratio">
+          <img src="https://store-hpj3g3yvwh.mybigcommerce.com/content/video-home/thumb-v2.png" alt="Play video" />
+          <div class="play-buttonz"></div>
+        </div>
+      </div>
+
+      <div class="video-thumb" data-video="https://www.youtube.com/embed/QNM-XO5nV6w">
+        <div class="video-ratio">
+          <img src="https://store-hpj3g3yvwh.mybigcommerce.com/content/video-home/thumb-v3.png" alt="Play video" />
+        </div>
+      </div>
+
+      <div class="video-thumb" data-video="https://www.youtube.com/embed/69SMB1fIwXM">
+        <div class="video-ratio">
+          <img src="https://store-hpj3g3yvwh.mybigcommerce.com/content/video-home/thumb-v4.png" alt="Play video" />
+          <div class="play-buttonz"></div>
+        </div>
+      </div>
+
+      <div class="video-thumb" data-video="https://www.youtube.com/embed/5KUlfXCcipQ">
+        <div class="video-ratio">
+          <img src="https://store-hpj3g3yvwh.mybigcommerce.com/content/video-home/thumb-v5.png" alt="Play video" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom text -->
+    <p class="bottom-text">
+      We can review your water report for free and show you the safest water filtration options for your home!
+    </p>
+
+    <!-- CTA button -->
+    <a class="cta-button" href="https://cwrenviro.com/info-center/whole-house-questionnaire-2">
+      Clean Water Starts With One Click
+    </a>
+
+  </div>
+
+  <!-- STYLES -->
+  <style>
+    .slick-next::before,.slick-prev::before{
+        background-image:none !important;
+        font-size:30px !important;
+    }
+    .slick-arrow{
+        background:none !important;
+        background-color: none !important;
+    }
+    @media(max-width:550px){
+        .slick-prev::before,.slick-next::before{
+            font-size:44px !important;
+        }
+    }
+    
+    .video-carousel .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 10px 40px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .section-titlez {
+      font-weight: 900;
+      font-size: 40px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      font-family:'Barlow',sans-serif;
+      color:#111;
+    }
+
+    .play-buttonz {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(255 255 255 / 0.7);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .play-buttonz::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 24px;
+      background-image: url('data:image/svg+xml;utf8,<svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L20 12L0 24V0Z" fill="%231A237E"/></svg>');
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    /* Slick overrides */
+    .video-grid {
+      display: block;
+      background-color: transparent;
+    }
+
+    .video-thumb {
+      position: relative;
+      width: 230px;
+      height: 418px;
+      cursor: pointer;
+      margin: 0 auto;
+      flex: 0 0 auto;
+    }
+
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      height: 418px;
+      max-height: 418px;
+      padding: 0 5px;
+      overflow: hidden;
+    }
+
+    .video-ratio img,
+    .video-ratio iframe {
+      width: 100%;
+      height: 100%;
+      max-height: 418px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .bottom-text {
+      margin-top: 40px;
+      font-size: 21px;
+      font-weight: 600;
+      font-family: "Roboto";
+      color: #111;
+    }
+
+    .cta-button {
+      margin-top: 16px;
+      background-color: #1A237E;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      height: 54px;
+      min-width: 318px;
+      width: 318px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-family: 'Roboto';
+      cursor: pointer;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-button:hover { color: white !important; }
+
+    .video-grid.slick-initialized .slick-slide {
+      display: flex !important;
+      align-items: stretch;
+      justify-content: center;
+      height: 100% !important;
+    }
+
+    .video-grid .slick-slide {
+      display: flex !important;
+      justify-content: center;
+      align-items: stretch;
+    }
+  </style>
+
+  <!-- SLICK LINKS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+  <!-- SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const grid = jQuery('.video-grid');
+
+      // Initialize Slick carousel
+      grid.slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        dots: false,
+        infinite: false,
+        adaptiveHeight: true,
+        mobileFirst: true,
+        centerMode: true,
+        centerPadding: '10%',
+        responsive: [
+          { breakpoint: 680, settings: { slidesToShow: 2, arrows: true, centerMode: false, centerPadding: '0%', infinite: true } },
+          { breakpoint: 990, settings: { slidesToShow: 3, arrows: true, centerMode: false, centerPadding: '0%', infinite: true } },
+          { breakpoint: 1200, settings: { slidesToShow: 4, arrows: true, centerMode: false, centerPadding: '0%', infinite: true } }
+        ]
+      });
+
+      // Click-to-play YouTube iframe
+      document.addEventListener('click', function(e) {
+        const thumb = e.target.closest('.video-thumb');
+        if (!thumb) return;
+
+        const videoSrc = thumb.getAttribute('data-video');
+        const ratioBox = thumb.querySelector('.video-ratio');
+
+        // Clear previous content
+        ratioBox.innerHTML = '';
+
+        // Create iframe
+        const iframe = document.createElement('iframe');
+        iframe.src = videoSrc + "?autoplay=1&rel=0";
+        iframe.width = "100%";
+        iframe.height = "418px";  // max height
+        iframe.frameBorder = "0";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.style.display = "block";
+
+        // Append iframe
+        ratioBox.appendChild(iframe);
+      });
+    });
+  </script>
+</section>
+--}}
+
+{{!--   ============================================================ END ========================================= --}}
+    <div class="row-new_blog">
+        <div class="row-bg">
+            <!--<div id="imglink"></div> -->
+            <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/bg-test-3.jpg" alt="simple-house-river background image" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="new_blogsection">
+            <div class="vimg_content">
+                <!--<iframe width="1173" height="660" src="https://www.youtube.com/embed/FRiOzb7fEMc?rel=0" title="Whole house filtration system installed at Hippocrates Wellness in Palm Beach, FL from CWR." frameborder="0" allow="accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>-->
+                    <div class="youtube" data-embed="FRiOzb7fEMc">
+                        <img src="" class="thumbnail" alt="youtube thumbnail">
+                        <div class="play-button"></div>
+                    </div>
+            </div>
+            <div class="text_content">
+                <h2>“This is a lifesaver” - <span class="">Installation of CWR filtration system at Hippocrates Health Institute</span></h2>
+                <p>Wellness advocate and co-director at the Hippocrates Health Institute Dr. Brian Clement lauded the outstanding quality, professionalism, and world-class service provided by CWR in the installation of an upgraded water filtration system for their facility in Palm Beach, Floarida.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!--{{> components/common/home-page-second-section}}-->
+    {{> components/common/Home-page-testimonials}}
+    <div class="newblog-blurb" style="background: #07038c;">
+        <img style="width:100%;height:100%;position:absolute;top:0;object-fit:cover;z-index:0;display:none" class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/qa-bg-new-homepage-1-.jpg?t=1703144092" alt="Clean Water Filter Background">
+        <div class="blog-flex" style="z-index:1;position:relative;">
+            <div class=""> 
+                <h2>Q&amp;A</h2>
+                <p>Question: <strong>A customer reached out asking if the CWR water filters filter out<br> micro-plastics?</strong> Would love to know the answer to this question as well as<br> any information you have about if it is necessary to make sure a water filter<br> is able to remove this.</p>
+                <a href="/blog/cwr-water-filters-filter-out-microplastics/" target="_blank">Learn More</a>
+            </div>
+            <div>
+                <img id="explicit-img" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/filters-new-homepage.png" alt="cwr-filter" class="lazyload" width="837px" height="366px">
+            </div>
+        
+        </div>
+    </div>
+{{/partial}}
+
+
+
+{{#partial "hero-bottom"}}
+    {{#if blog.recent_posts}}
+        <div class="banners blog-posts-wrap" id="homepage-blog">
+            <div class="container">
+                <h2 class="page-heading">From Our Blog</h2> 
+                <div class="blog-posts">
+                    {{#each blog.recent_posts}}
+                        {{> components/blog/post post=this}}
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+    {{/if}}
+ {{> components/common/Home-video-section}}
+    {{{region name="home_below_new_products"}}}
+{{/partial}}
+
+
+
+{{> layout/custom-homelayout}}
+
+
+<script>
+    $(document).ready(function(){
+/*  $(".vimeo-vid").hide();*/
+    
+    
+  $(".open").on("click", function(){
+    $(".popup, .popup-content").addClass("active");
+  });
+    
+  $(".close, .popup").on("click", function(){
+    $(".popup, .popup-content").removeClass("active");
+    
+  });
+    
+ /* $(".Play-button").click(function(){
+      $(".Video-text").hide();
+      $(".vimeo-vid").show();
+      
+  })*/
+ $(".navPages-list li.navPages-item").hover(function(){
+  $(this).addClass('hover');
+  }, function(){
+  $(this).removeClass('hover');
+});
+});
+
+</script>
+<!-----POPUP UPS------>
+<style>
+        [close-btn]:hover{
+                background-color:white;
+                color:red;
+        }
+        
+         @media(max-width:550px){
+            .container-popup-ups{
+                position:fixed !important;
+            }
+            .container-popup-ups .content{
+                left:0% !important;
+                transform:translate(0,-50%) !important;
+            }
+        }
+        
+        
+        /* youtube optimized style */
+                .youtube{
+            background-color: #000;
+            position: relative;
+
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .play-button{
+            margin: 0;
+            padding: 0;
+            width: 60px;
+            height: 40px;
+            background-color: red;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+            opacity: 0.95;
+            border-radius: 6px;
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate3d(-50%, -50%, 0);
+        }
+
+        .play-button::before{
+            top: 50%;
+            left: 50%;
+            transform: translate3d(-50%, -50%, 0);
+            position: absolute;
+            content: "";
+            border-style: solid;
+            border-width: 10px 0 10px 17px;
+            border-color: transparent transparent transparent #fff;
+        }
+        .thumbnail{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block; 
+        }
+        /* override parent container of youtube*/
+        .vimg_content{
+            padding:0 !important;
+        }
+        
+        /* end youtube optimize style */
+        
+        @media(max-width:1024px){
+            #explicit-img{
+                width:auto;
+                height:auto;
+            }
+            #wchair{
+                width:40% !important;
+                height:auto !important;
+            }
+        }
+</style>
+<!--<div class="container-popup-ups" style="-->
+<!--    position: absolute;-->
+<!--    width: 100%;-->
+<!--    height: 100%;-->
+<!--    z-index: 999999;-->
+<!--    top: 0;-->
+<!--    left: 0;-->
+<!--    background-color: #0000006e;-->
+<!--    display:none;-->
+<!--">-->
+<!--    <div class="content" style="-->
+<!--    position: fixed;-->
+<!--    top: 50%;-->
+<!--    left: 50%;-->
+<!--    background-color: red;-->
+<!--    transform: translate(-50%,-50%);-->
+<!--    padding: 35px;-->
+<!--    max-width: 540px;-->
+<!--    color: white;-->
+<!--">-->
+<!--        <span class="blurbs">-->
+<!--                <span-->
+<!--                style="color:white;-->
+<!--                font-size:24px;-->
+<!--                font-weight:700;-->
+<!--                display:block;-->
+<!--                width:100%;-->
+<!--                margin-bottom:20px;-->
+<!--                "-->
+<!--                >We're Temporarily Suspending UPS Option</span>-->
+<!--                    Due to UPS and the Teamsters union being unable to reach an agreement to avoid a strike in a timely manner, we have temporarily suspended UPS as an option in checkout and will ship exclusively with FedEx ground and smaller packages with USPS until a resolution is in place at UPS.<br>-->
+<!--    At such time, we will resume offering UPS as an option in checkout, however for this coming week there would be a great risk of your package being stranded in the UPS system leading to unacceptably long delays in the delivery. If a strike does happen August 1st, Fedex will probably choose to limit the amount of packages they can accept from us so they can maintain a reasonable level of service quality. This will delay your delivery.-->
+<!--        </span>-->
+<!--    <span close-btn="" style="-->
+<!--        position: absolute;-->
+<!--        top: 0;-->
+<!--        right: 0;-->
+<!--        font-size: 16px;-->
+<!--        padding: 0px 8px;-->
+<!--        cursor: pointer;-->
+<!--        background-color: black;-->
+<!--">x</span></div>-->
+<!--</div>-->
+<script>
+        // document.addEventListener("DOMContentLoaded", function(event) { 
+            
+        //     if(!localStorage.getItem('popupUPS')){
+        //             localStorage.setItem('popupUPS','show');
+        //             var main_frame = document.querySelector('.container-popup-ups');
+        //             main_frame.style.display = 'block';
+        //     }
+        //         var btnclose = document.querySelector('[close-btn]');
+        //         btnclose.addEventListener('click',()=>{
+        //                 var frame = document.querySelector('.container-popup-ups');
+        //                 frame.style.display = 'none';
+        //         }); 
+        // });
+               
+</script>
+<!--END OF POPUP UPS----->
+
+
+<script>
+
+/*YOUTUBE EMBEDDED SCRIPT **/
+    // Add your JavaScript code here to handle video playback, if needed
+        document.addEventListener('DOMContentLoaded', function () {
+        var youtubeVideo = document.querySelector('.youtube');
+        if (!youtubeVideo) return;
+        var videoId = youtubeVideo.getAttribute('data-embed');
+        if (!videoId) return;
+        var thumbnailElement = document.querySelector('.thumbnail');
+        if (!thumbnailElement) return;
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    // Load the video when it becomes visible
+                    console.log('tes');
+                    loadVideo();
+                    // Stop observing once the video is loaded
+                    observer.disconnect();
+                }
+            });
+        });
+        observer.observe(youtubeVideo);
+        function loadVideo() {
+            var parent_yt = document.querySelector('.youtube');
+            parent_yt.style.paddingTop = "56.25%";
+            var iframe = document.createElement('iframe');
+            iframe.setAttribute('src', 'https://www.youtube.com/embed/' + videoId);
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('allowfullscreen', '1');
+            iframe.style.cssText = 'width:100%;height:100%;position:absolute;top:0;';
+            youtubeVideo.innerHTML = '';
+            youtubeVideo.appendChild(iframe);
+        }
+        // Optionally, you can also trigger the video load when the user scrolls
+        window.addEventListener('scroll', function () {
+            if (isInViewport(youtubeVideo)) {
+                loadVideo();
+                observer.disconnect();
+            }
+        });
+        // Helper function to check if an element is in the viewport
+        function isInViewport(element) {
+            var rect = element.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+    });
+ /*YOUTUBE END SCRIPT OPTIMIZE*/ 
+
+</script>
+
+
+
+
+{{!-- NEW VIDEO SECTION --}}
+<style>
+  .spotlight-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 160px 7%;
+    background: url('https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/cwr-video-interview-background-2x.png?t=1758501559') no-repeat center center/cover;
+    position: relative;
+    color: #fff;
+    height:auto;
+  }
+  @media(max-width:1023px){
+      .spotlight-section{
+          flex-flow:column-reverse;
+          padding: 80px 7%;
+      }
+
+  }
+
+  .spotlight-content {
+    flex: 1 1 45%;
+    max-width: 600px;
+    z-index: 2;
+  }
+  .spotlight-content{
+      max-width:100%;
+  }
+  .h2spotlight{
+      font-size:28px;
+      font-family:'Roboto',Sans-Serif;
+      font-weight:bold;
+      color:white;
+      display:block;
+      margin-bottom:26px;
+  }
+
+  .spotlight-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .spotlight-content p {
+    margin-bottom: 1rem;
+    color:white;
+    font-family: "Roboto",Sans-Serif;
+    font-size:16px;
+  }
+
+  .video-wrapper {
+    flex: 1 1 45%;
+    position: relative;
+    max-width: 851px;
+    aspect-ratio: 16 / 9; 
+    background: #000;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  @media(min-width:1024px){
+      .video-wrapper{
+          margin-left:35px;
+      }
+  }
+  @media(max-width:1023px){
+      .video-wrapper{
+          margin-bottom:5rem;
+      }
+  }
+
+  .video-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @media(max-width:800px){
+       height:400px;
+  }
+  /* Play button */
+  .video-wrapper .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 70px;
+    height: 48px;
+    border-radius: 7px;
+    background: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+
+  .video-wrapper .play-button::before {
+    content: "";
+    display: block;
+    margin-left: 5px;
+    border-style: solid;
+    border-width: 12px 0 12px 20px;
+    border-color: transparent transparent transparent #fff;
+  }
+
+  .video-wrapper:hover .play-button {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  @media (max-width: 768px) {
+    .spotlight-section {
+      flex-direction: column;
+      text-align: center;
+    }
+    .spotlight-content, .video-wrapper {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+  }
+</style>
+
+
+<script>
+  // Lazy-load YouTube video on click
+  document.addEventListener("click", function(e) {
+    const wrapper = e.target.closest(".video-wrapper");
+    if (!wrapper) return;
+
+    const videoId = wrapper.dataset.id;
+    const iframe = document.createElement("iframe");
+    iframe.setAttribute("src", `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`);
+    iframe.setAttribute("frameborder", "0");
+    iframe.setAttribute("allowfullscreen", "1");
+    iframe.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture");
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+
+    wrapper.innerHTML = "";
+    wrapper.appendChild(iframe);
+  });
+</script>
+
+{{!-- end of  new video section  --}}

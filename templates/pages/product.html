@@ -1,0 +1,215 @@
+---
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+gql: "query productById(
+  $productId: Int!
+) {
+  site {
+    product(entityId: $productId) {
+     categories{
+      edges{
+        node{
+          path
+        }
+      }
+    }
+    }
+  }
+}"
+---
+---
+
+customer:
+
+    wishlists:
+
+      limit: 10
+
+---
+{{#partial "page"}} 
+    <!--<div class="container">
+        {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+        {{#each product.shipping_messages}}
+            {{> components/common/alert-info message}}
+        {{/each}}
+    </div>
+-->
+
+    <div itemscope itemtype="http://schema.org/Product">
+        
+        <div class="product-image-top row">
+            {{> components/products/product-view schema=true  }}
+            {{{region name="product_below_content"}}}
+        </div>
+        
+       {{#if product.sku '===' 'CWR-BCCTB2'}}
+        <!-- <a href="https://cwrenviro.com/blog/preorder-radical-longevity/" target="_blank"><img style="max-width: 900px;width: 100%; margin: auto; padding: 1rem;display: block;" class="img-responsive" src=" https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/rl-tangerine-1400x230-1.jpg"/> </a> -->
+            <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/beborah-testimonial-banner.jpg?t=1625792946" alt="" style="max-width: 900px;width: 100%; margin: auto; padding: 1rem;display: block;" class="img-responsive">
+        {{/if}}
+        {{#if product.sku '===' 'CWR-BCUCB2'}}
+        <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/cwr-testimonial-banner-02.jpg?t=1625806945" alt="" style="max-width: 900px;width: 100%; margin: auto; padding: 1rem;display: block;" class="img-responsive">
+        {{/if}}
+         
+        
+        {{> components/products/new-tabs}}
+        {{#if product.sku '===' 'CWR-TABLETOP'}}
+            <div class="container healthyway-constainer">
+                <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/healthway-1.jpg" />
+                <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/healthway-2.jpg" />
+             </div>
+        {{/if}}
+        {{#if product.sku '===' 'CWR-DELUXE'}}
+            <div class="container healthyway-constainer">
+                <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/healthway-1.jpg" />
+                <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/healthway-2.jpg" />
+             </div>
+        {{/if}}
+        <section class="product-details-bottom-warranty">
+            {{!-- show faq for specific product pages --}} 
+                {{#each gql.data.site.product.categories.edges}}
+                    {{#or (if this.node.path '==' '/shop-products/crown-water-filter-series/') (if this.node.path '==' '/survival-preparedness-equipment/preparedness-equipment-survival/') (if this.node.path '==' 'https://cwrenviro.com/shop-products/crown-water-filter-series/crown-replacements/')}}
+                        <a href="https://cwrenviro.com/info-center/frequently-asked-questions/" style="
+                            display: block;
+                            text-align: center;
+                            font-size: 26px;
+                            color: blue;
+                            text-decoration: underline;
+                        ">Frequently Asked Questions</a>
+                    {{/or}}
+                {{/each}}
+            {{!-- end --}}
+            {{> components/common/product-page-details-bottom}}
+        </section>
+        
+        {{> components/common/inners/questionnaire}}
+        
+        {{> components/common/inners/replacements}}
+        
+        {{> components/common/inners/popular-units}}
+
+        
+        {{#if settings.show_product_reviews}}
+            {{#gt product.reviews.total 0}}
+                <div class="container">
+                    <h3 class="main-heading uppercase" id="reviews-accordion">Reviews</h3>
+                    {{> components/products/reviews reviews=product.reviews product=product urls=urls}}
+                </div>
+            {{/gt}}
+        {{/if}}
+    </div>
+
+    {{!--
+    <div id="productView-myModal" class="productV-modal">
+        {{#unless product.sku "==" "RF-IMPB2BE"}}
+        <span class="productView-close">&times;</span>
+        <img class="productV-modal-content" id="productView-img01">
+        {{/unless}}
+        {{#if product.sku "==" "RF-IMPB2BE"}}
+        <div class="pop-sku-relative">
+            <div class="pop-sku-content">
+                <span class="productView-close">&times;</span>
+                <h2>Order now save 15%</h2>
+                <a href="/">Continue Shopping &nbsp;<span class="fa-thin fa-chevron-right"></span> </a>
+            </div>
+        </div>
+        {{/if}}
+    </div>
+    --}}
+    <div id="stamped-count-reviews" style="display: none;">
+        <div id="stamped-reviews-widget" data-widget-type="carousel" ></div>
+    </div>
+
+
+<script>
+    // Get the modal
+    var modal = document.getElementById("productView-myModal");
+    
+    // Get the image and insert it inside the modal - use its "alt" text as a caption
+    var img = document.getElementById("product-view-image-modal");
+    var modalImg = document.getElementById("productView-img01");
+    img.onclick = function(){
+        modal.style.display = "flex";
+        modalImg.src = this.src;
+    }
+    
+    // Get the <span> element that closes the modal
+    var spanView = document.getElementsByClassName("productView-close")[0];
+    
+    // When the user clicks on <span> (x), close the modal
+    spanView.onclick = function() { 
+        modal.style.display = "none";
+    }
+</script>
+
+// <script> 
+//     (function e(){var e=document.createElement("script");e.type="text/javascript",e.async=true,e.onload=myInit,e.src="//cdn-stamped-io.azureedge.net/files/widget.min.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)})();
+
+//     function myInit(){     
+//       StampedFn.init({ 
+//          apiKey: 'pubkey-qtt8hi0096543O26qwK9fWz4O8FZPS', // replace include # (hash)
+//          storeUrl: 'www.cwrenviro.com/' // replace include # (hash), without https:// (e.g. www.domain.com)
+//       });
+//     }
+    if ( $( ".productSKU .productView-info-value" ).length ) {
+        var text = $('.productSKU .productView-info-value').text();
+        var comparingText = 'HW-106009';
+        
+        if(text == comparingText){
+              $('.global-call-for-price').hide();
+              $('#healthway-tabletop-purifier-call').show(); 
+        }
+    };
+</script>
+{{/partial}}
+{{> layout/base}}
+<script>
+        $(document).ready(function(){
+			  $.ajax({
+				url: '/reviews/',
+				method: 'GET',
+				success:function(data){
+                    setTimeout(function(){
+                    //   console.log($(data).find('#data-counter').text());
+                      $("span#count-rev").text($(data).find('#data-counter').text());
+                    }, 1000);
+				}
+			  })
+			 //setTimeout(function(){
+			 //$("span#count-rev").text($("span.stamped-carousel-subtitle-count").text());
+			 //}, 2000);
+			 
+	});
+	
+// 	document.addEventListener("DOMContentLoaded", function(){
+// 	    setTimeout(function(){
+// 	         $("span#count-rev").text($("div#stamped-count-reviews span.stamped-carousel-subtitle-count").text() +' Verified Reviews');
+// 	         console.log($("div#stamped-count-reviews span.stamped-carousel-subtitle-count").text());
+// 	    }, 2000);
+// 	});
+</script>
+<script
+    src="https://www.paypal.com/sdk/js?client-id=AdeVScBcyi6zQPYd088nsXpWeQbvfPaetDSZR1WTduyRuc3LvI38Lo6B2BOCe9RxePcqwM-7KRSaW5DP&components=messages"
+    data-namespace="PayPalSDK">
+</script>
+
+<script>
+
+    function insertAfter(newNode, existingNode) {
+        existingNode.parentNode.insertBefore(newNode, existingNode.previousSibling);
+    }
+
+    let first = document.getElementsByClassName('addthis_toolbox')[0];
+    let sec = document.getElementById('paylater');
+    insertAfter(sec, first);
+    
+    setTimeout(insertAfter, 5000);
+    
+</script>

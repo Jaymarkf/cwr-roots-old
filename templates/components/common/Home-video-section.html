@@ -1,0 +1,75 @@
+<!--
+<div class="Video-Section">
+    
+    <div class="video-section-bg"> 
+        <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/video.png?t=1578618687&_ga=2.203826451.264445008.1578530061-1805082025.1578530061">
+    </div>
+    
+    <div class="Video-text">
+        <h1>CWR IS MAKING A DIFFERENCE!</h1>
+        <p class="contact-info-vd"><a href="tel:1-800-444-3563">1-800-444-3563</a> | <a href="www.cwrenviro.com" target="_blank">www.cwrenviro.com</a></p>
+        
+        <div class="Play-button">
+            <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/-group-5.png?t=1574317993&_ga=2.167105145.639843817.1574038485-2022119561.1571639426">
+            <h3>Watch the Video</h3>
+        </div>
+    </div>
+    
+</div>
+-->
+
+<div class="video-section-bot" style="background-image: url('https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/video.png?t=1578618687&_ga=2.203826451.264445008.1578530061-1805082025.1578530061')">
+    
+    <!--Creates the popup body-->
+    <div class="popup-overlay yt-pp" id="vimeoModal">
+        <!--Creates the popup content-->
+        <div class="popup-content">
+            <iframe width="560" height="315" data-src="https://www.youtube.com/embed/ZJcXOZx9uWQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <!--<iframe src="https://player.vimeo.com/video/170643984?title=0&byline=0&portrait=0" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>-->
+           <!--popup's close button-->
+            <button class="close">Close</button>    
+        </div>
+    </div>
+    
+    <div class="Video-text">
+        <h1>CWR IS MAKING A DIFFERENCE!</h1>
+        <p class="contact-info-vd"><a href="tel:1-800-444-3563">1-800-444-3563</a> | <a href="/" target="_blank">www.cwrenviro.com</a></p>
+        
+        <div class="Play-button">
+            <button type="button" class="open">
+                <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/-group-5.png?t=1574317993&_ga=2.167105145.639843817.1574038485-2022119561.1571639426" alt="Watch the Video" width="55" height="55">
+                <h3>Watch the Video</h3>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Create an intersection observer instance
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Element with ID #yt-pp is visible
+                const iframe = document.querySelector('iframe');
+                if (iframe && iframe.dataset.src) {
+                    iframe.src = iframe.dataset.src; // Load the iframe
+                    iframe.removeAttribute('data-src'); // Clean up
+                }
+                
+                // Stop observing after the iframe has loaded
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.5 // Adjust threshold as needed
+    });
+
+    // Start observing the element with ID #yt-pp
+    const target = document.querySelector('.yt-pp');
+    if (target) {
+        observer.observe(target);
+    }
+});
+</script>

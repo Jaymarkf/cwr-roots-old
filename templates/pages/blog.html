@@ -1,0 +1,158 @@
+---
+blog:
+    posts:
+        limit: {{theme_settings.blog_posts_per_page}}
+        pages: 3
+        summary: 200
+---
+{{#partial "page"}}
+
+<div class="blog-page">
+    <!--{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}-->
+    <!--{{> components/common/search-box}}-->
+    
+    <!--<div class="blog-page-header">
+        <h2>CWR NEWS</h2>
+        <h3>ENVIRONMENTAL PROTECTION PRODUCTS BLOG</h3>
+    </div>-->
+    <div class="blog-banner-header">
+        <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/blogbanner.png?t=1589178584&_ga=2.154329080.193179810.1589156406-1335674609.1584404257" alt="CWR News Environmental Protection Products Blog">
+    </div>
+    
+    <main class="page" >
+<!--        {{#unless theme_settings.hide_blog_page_heading }}
+            <h1 class="page-heading">{{ blog.name }}</h1>
+        {{/unless}}-->
+    <h1 class="page-heading visuallyhidden-title">CWR News - Environmental Protection Products Blog</h1>
+        <div class="row blog-row">
+            <div class="blog-posts col-md-9">
+                {{#each blog.posts}}
+                    {{> components/blog/post-page post=this}}
+                {{/each}}
+            </div>
+            
+            <div class="col-md-3">
+                {{> components/common/search-box-page}}
+                
+                {{> components/common/custom-blog-tags}}
+
+                <div class="sidebar-blogs">
+                    <div class="the-blog-img">
+                        <a href="/blog/household-products-that-pollute-your-water-supply/"><img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/house.png?t=1580262137&_ga=2.189013995.193179810.1589156406-1335674609.1584404257" alt="Household Products That Pollute Your Water Supply"></a>
+                    </div>
+
+                    <div class="the-blog-title">
+                        <a href="/blog/household-products-that-pollute-your-water-supply/">Household Products That Pollute Your Water Supply</a>
+                    </div>
+
+                    <div class="the-blog-img">
+                        <a href="/blog/how-air-pollution-affect-our-intelligence/"><img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/air-pollution-cover.jpg?t=1580277000&_ga=2.151183097.193179810.1589156406-1335674609.1584404257" alt="How Air Pollution Affect Our Intelligence"></a>
+                    </div>
+
+                    <div class="the-blog-title">
+                        <a href="/blog/how-air-pollution-affect-our-intelligence/">How Air Pollution Affect Our Intelligence</a>
+                    </div>
+
+                    <div class="the-blog-img">
+                        <a href="/blog/how-to-ensure-the-safety-of-water-from-household-wells/"><img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/well.jpg?t=1580261411&_ga=2.87241816.193179810.1589156406-1335674609.1584404257" alt="How to Ensure the Safety of Water from Household Wells"></a>
+                    </div>
+
+                    <div class="the-blog-title">
+                        <a href="/blog/how-to-ensure-the-safety-of-water-from-household-wells/">How to Ensure the Safety of Water from Household Wells</a>
+                    </div>
+                    {{!--
+                    <div class="the-blog-img">
+                        <a href="/blog/toxins-in-drinking-water-effective-solutions-with-dr-roy-speiser/">
+                            <figure class="blog-thumbnail">
+                                <div class="no-thumbnail">
+                                    <a href="/blog/toxins-in-drinking-water-effective-solutions-with-dr-roy-speiser/">
+                                        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </figure>
+                        </a>
+                    </div>
+                    --}}
+                    
+                    <div class="the-blog-img">
+                        <a href="/blog/toxins-in-drinking-water-effective-solutions-with-dr-roy-speiser/">
+                            <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/garbage-1-copy.jpg?t=1712034354" alt="Toxins in Drinking Water - Effective Solutions with Dr. Roy Speiser">
+                        </a>
+                    </div>                    
+                    
+
+                    <div class="the-blog-title">
+                        <a href="/blog/toxins-in-drinking-water-effective-solutions-with-dr-roy-speiser/">Toxins in Drinking Water - Effective Solutions with Dr. Roy Speiser</a>
+                    </div>
+                    {{!--
+                    <div class="the-blog-img">
+                        <a href="/blog/clean-water-revival-part-1/">
+                            <figure class="blog-thumbnail">
+                                <div class="no-thumbnail">
+                                    <a href="/blog/clean-water-revival-part-1/">
+                                        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </figure>
+                        </a>
+                    </div> --}}
+                    
+                    <div class="the-blog-img">
+                        <a href="/blog/clean-water-revival-part-1/">
+                            <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/385x215/uploaded_images/575881384-e5c8ca91dbad30af2707ac5ae5c2a67c3fb8c87684752fd45545bcbc2a499165-d-1-.png?t=1712029355" width="382px" height="215px" alt="Clean Water Revival Part 1 - Dr. Roy Speiser">
+                        </a>
+                    </div>
+
+                    <div class="the-blog-title">
+                        <a href="/blog/clean-water-revival-part-1/">Clean Water Revival Part 1 - Dr. Roy Speiser</a>
+                    </div>
+                    {{!--
+                    <div class="the-blog-img">
+                        <a href="/blog/clean-water-revival-part-2-dr-roy-speiser/">
+                            <figure class="blog-thumbnail">
+                                <div class="no-thumbnail">
+                                    <a href="/blog/clean-water-revival-part-2-dr-roy-speiser/">
+                                        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </figure>
+                        </a>
+                    </div> --}}
+                    
+                    <div class="the-blog-img">
+                          <a href="/blog/clean-water-revival-part-2-dr-roy-speiser/">
+                            <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/385x215/uploaded_images/575881689-4a3d7e96fd0dd085a54c283f5c7de8c1daf3e6504cfeb64dfceda48bbfadd210-d.png?t=1712029499" width="382px" height="215px" alt="Clean Water Revival Part 2 - Dr. Roy Speiser">
+                        </a>
+                    </div>
+                    
+                    <div class="the-blog-title">
+                        <a href="/blog/clean-water-revival-part-2-dr-roy-speiser/">Clean Water Revival Part 2 - Dr. Roy Speiser</a>
+                    </div>
+                </div>
+                
+                <!--{{> components/common/custom-subscription-form-page}}-->
+            </div>
+            
+            {{> components/common/paginator pagination.blog}}
+        </div>
+    
+        
+    </main>
+</div>
+
+{{/partial}}
+
+
+
+{{> layout/base}}
+{{#unless head.title "===" "Blog - Clean Water Revival, Inc."}}
+
+<script type="text/javascript" charset="utf-8">
+document.addEventListener("DOMContentLoaded", function(){
+     var paginationCurrent = $("ul.pagination-list .pagination-item.pagination-item--current .pagination-link").text();
+    $('meta[name="description"]').attr("content", "Discover how CWREnviro.com's advanced filtration systems provide clean air and water for individuals with health challenges. Trusted by experts" + (paginationCurrent != 1 ? " - Page " + paginationCurrent : ""));
+
+});
+</script>
+
+{{/unless}}

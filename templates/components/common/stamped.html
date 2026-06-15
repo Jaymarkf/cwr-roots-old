@@ -1,0 +1,21 @@
+<section class="stamped">
+
+
+    <script type="text/javascript">//<![CDATA[
+    var div = document.createElement("div");
+    div.setAttribute('id', 'stamped-main-widget');
+    div.setAttribute('class', 'stamped-main-widget stamped-style-borderless');
+    div.setAttribute('data-product-id',"%%GLOBAL_ProductId%%");
+    div.setAttribute('data-name',"%%GLOBAL_ProductName%%");
+    div.setAttribute('data-url', document.URL);
+    div.setAttribute('data-description',"");
+    div.setAttribute('data-image-url', "%%GLOBAL_ThumbImageURL%%");
+    if ($(".stamped-main-widget-placeholder").length) {
+    $(".stamped-main-widget-placeholder").append(div);
+    } else {
+    $("#ProductDescription").append(div);
+    }
+    //]]></script>
+
+
+</section>

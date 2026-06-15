@@ -1,0 +1,120 @@
+    <div class="container 4661726c6579">
+<ul class="tabs" data-tab role="tablist">
+
+    
+    <li class="fas fa-eye fa-2x tab is-active" role="presentational">
+         <a class="tab-title" href="#tab-overview" role="tab" tabindex="0" aria-selected="true" >Description</a>
+    </li>
+    
+     <li class="fas fa-list-alt fa-2x tab" role="presentational">
+         <a class="tab-title" href="#tab-specifications" role="tab" tabindex="0" aria-selected="false">Specifications</a>
+    </li>
+
+    
+     <li class="fas fa-list-alt fa-2x tab" role="presentational">
+         <a class="tab-title" href="#tab-includes" role="tab" tabindex="0" aria-selected="false">Includes</a>
+    </li>
+ 
+</ul>
+
+<div class="tabs-contents">
+
+
+    
+{{#eachIndex (split product.description '<!-- split -->')}}
+    
+
+    
+     {{#if index '==' '0' }}
+            
+           
+                
+                <div role="tabpanel" aria-hidden="false" class="tab-content has-jsContent is-active" id="tab-overview">{{{item}}}</div>
+                
+            
+    {{/if}}
+
+
+    
+ 
+
+  
+{{#if index '==' '1' }} 
+
+  <div role="tabpanel" aria-hidden="true" class="tab-content" id="tab-specifications">{{{item}}}</div>
+
+{{/if}}
+    
+    {{#if index '==' '2' }} 
+
+  <div role="tabpanel" aria-hidden="true" class="tab-content" id="tab-includes">{{{item}}}</div>
+
+{{/if}}
+    
+
+   
+
+    
+    
+
+  {{/eachIndex}}  
+
+
+
+ 
+     
+     
+    
+  
+        </div>
+</div>
+
+
+<h2>Accordion</h2>
+
+<button class="accordion">Section 1</button>
+<div class="panel">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</div>
+
+<button class="accordion">Section 2</button>
+<div class="panel">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</div>
+
+<button class="accordion">Section 3</button>
+<div class="panel">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</div>
+
+
+
+<script>
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+</script>
+
+
+
+
+
+<div class="Replacements">
+    <a class="replacement-button">CLICK HERE FOR REPLACEMENTS</a>
+    <p>"if your unit has been customized with special upgraded filters, please contact us for correct replacements."</p>
+</div>
+
+
+
+

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ locale_name }}">
+    <head>
+        <!-- 1. MODIFIED TITLE: Adds " - Page X" to the title if on page 2+ -->
+        <title>
+            {{ head.title }}
+            {{#if pagination.blog.current}}
+                {{#if pagination.blog.current '>' 1}} - Page {{ pagination.blog.current }}{{/if}}
+            {{/if}}
+        </title>
+
+        {{{ resourceHints }}}
+        {{{ head.meta_tags }}}
+        
+        {{#if page_type '===' 'blog_post' }}
+        <meta property="og:image:alt" content="{{ head.title }}" />
+        {{/if}}
+
+        <!-- 2. MODIFIED DESCRIPTION: Adds page number to description on pages 2+ -->
+        {{#if page_type '===' 'blog'}}
+            {{#if pagination.blog.current '>' 1}}
+                 {{!-- Description for Page 2, 3, etc. --}}
+                 <meta name="description" content="Discover how CWREnviro.com's advanced filtration systems provide clean air and water - Page {{ pagination.blog.current }}">
+            {{else}}
+                 {{!-- Description for Main Page 1 --}}
+                 <meta name="description" content="Discover how CWREnviro.com's advanced filtration systems provide clean air and water for individuals with health challenges. Trusted by experts">
+            {{/if}}
+        {{/if}}
+
+        {{{ head.config }}}
+        {{#block "head"}} {{/block}}
+
+        <link href="{{ head.favicon }}" rel="shortcut icon">
+        <link rel="stylesheet" href=" https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+        <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+        <script>
+            {{!-- Change document class from no-js to js so we can detect this in css --}}
+            document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+        </script>
+        {{!-- Load Lazysizes script ASAP so images will appear --}}
+        <script>
+            {{!-- Only load visible elements until the onload event fires, after which preload nearby elements. --}}
+            window.lazySizesConfig = window.lazySizesConfig || {};
+            window.lazySizesConfig.loadMode = 1;
+        </script>
+        <script async src="{{cdn 'assets/dist/theme-bundle.head_async.js'}}"></script>
+
+        {{ getFontsCollection }}
+        {{{stylesheet '/assets/css/theme.css'}}}
+
+        {{{head.scripts}}}
+
+        {{~inject 'themeSettings' theme_settings}}
+        {{~inject 'genericError' (lang 'common.generic_error')}}
+        {{~inject 'maintenanceMode' settings.maintenance}}
+        {{~inject 'urls' urls}}
+        {{~inject 'secureBaseUrl' settings.secure_base_url}}
+        {{~inject 'cartId' cart_id}}
+        {{~inject 'template' template}}
+        
+        {{#if page_type '===' 'product'}}
+            {{> components/common/facebook-like}}
+        {{else if page_type '===' 'blog' }}
+            {{> components/common/facebook-like}}
+        {{else if page_type '===' 'blog_post' }}
+            {{> components/common/facebook-like}}
+        {{/if}}
+
+        <script>
+            var theme_settings = {
+                show_fast_cart: {{theme_settings.show_fast_cart}},
+                linksPerCol: {{theme_settings.nav-links-per-col}},
+            };
+        </script>
+        {{#if (lang 'js-es6') '==' 'true'}}
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        
+            let lastScrollTop = 0;
+            const stickyEls = document.querySelectorAll('.sticky');
+        
+            window.addEventListener('scroll', () => {
+                const st = window.pageYOffset || document.documentElement.scrollTop;
+        
+                if (st === 0) {
+                    stickyEls.forEach(el => {
+                        el.style.position = 'relative';
+                    });
+                }
+        
+                if (st > lastScrollTop) {
+                    // scrolling down
+                    stickyEls.forEach(el => {
+                        el.style.position = 'fixed';
+                        el.style.width = '100%';
+                        el.style.zIndex = '999';
+                        el.style.top = '0';
+                    });
+                } else {
+                    // scrolling up (currently does nothing, same as your original)
+                }
+        
+                lastScrollTop = st <= 0 ? 0 : st; // prevent negative scroll (mobile)
+            });
+        
+        });
+        </script>
+        {{else}}
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+        <script>
+            $( document ).ready(function() {
+                var lastScrollTop = 0;
+                $(window).scroll(function(event){
+                var st = $(this).scrollTop();
+
+                if(st===0){
+                    $(".sticky").attr("style", "position:relative;" );
+                }
+                if (st > lastScrollTop){
+                    // console.log("downscroll code");
+                    $(".sticky").attr("style", "position:fixed; width: 100%; z-index: 999; top: 0;" );
+                } else {
+                    
+                }
+                lastScrollTop = st;
+                });
+             });
+
+        </script>   
+        {{/if}} 
+        {{!--   STAMPED URL INCORRECT MAY BE THEY MOVE TO ANOTHER URL
+        <link rel="stylesheet" type="text/css" href="//cdn-stamped-io.azureedge.net/files/widget.min.css">
+        --}}
+        
+    </head>
+    <body>
+        <svg data-src="{{cdn 'img/icon-sprite.svg'}}" class="icons-svg-sprite"></svg>
+
+        {{~#and settings.privacy_cookie settings.is_eu_ip_address}}
+            {{> components/common/cookie}}
+        {{/and}}
+
+        {{> components/common/header }}
+        {{> components/common/body }}
+        {{> components/common/category/footer }}
+
+        <script>window.__webpack_public_path__ = "{{cdn 'assets/dist/'}}";</script>
+        <script src="{{cdn 'assets/dist/theme-bundle.main.js'}}"></script>
+        <script>
+            {{!-- Exported in app.js --}}
+            window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+        </script>
+<!--        
+       <script> 
+            (function e(){var e=document.createElement("script");e.type="text/javascript",e.async=true,e.onload=myInit,e.src="//cdn-stamped-io.azureedge.net/files/widget.min.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)})();
+
+            function myInit(){     
+               StampedFn.init({ 
+                  apiKey: 'pubkey-3oQbCyU5b1WvfTtVj1eNkj5wdef3D8', // replace include # (hash)
+                  storeUrl: 'www.cwrenviro.com' // replace include # (hash), without https:// (e.g. www.domain.com)
+               });
+            } 
+        </script>
+-->
+        {{!-- STAMPED REMOVE TEMPORARY BECAUSE URL 404 IT MIGHT THEY MOVE FROM ANOTHER END POINT
+        <script> 
+        function myInit(){     
+            StampedFn.init({ 
+                apiKey: 'pubkey-qtt8hi0096543O26qwK9fWz4O8FZPS', // replace include # (hash)
+                storeUrl: 'clean-water-revival-inc.mybigcommerce.com' // replace include # (hash), without https:// (e.g. www.domain.com)
+            });
+        } 
+        </script> 
+        <script async onload="myInit()" type="text/javascript" src="https://cdn1.stamped.io/files/widget.min.js"></script>
+        
+        <script>
+        function addEventListenerStamped(el, eventName, handler) { 
+            if (el.addEventListener) { el.addEventListener(eventName, handler); }
+            else { el.attachEvent('on' + eventName, function () { handler.call(el); }); } 
+        }
+
+        // Listening for reviews widget loaded event
+        addEventListenerStamped(document, 'stamped:reviews:loaded', function(e) {
+            var count = $('#stamped-custom-count .stamped-container').attr('data-count');
+            var reviews = $('#label_reviews #count-rev');
+            var str = '';
+            if(count < 1 ){
+                str  = '( No ratings yet )';	
+            }else{
+                str = ''+ count +' Verified Reviews';
+            }
+            reviews.text(str);
+        });
+        
+        
+        </script>
+        --}}
+        {{{footer.scripts}}}
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<nav class="navUser" role="navigation" aria-label="Main">
+    <ul class="navUser-section navUser-section--alt">
+        
+        <li class="navUser-item navUser-item searchDropdown">
+            <span class="icon" aria-hidden="true">
+                <svg><use xlink:href="#icon-search" /></svg>
+            </span>
+            <div class="searchdropdown">
+                <div class="searchdrop-content">
+                    <form class="form search-box-page"  action="{{urls.search}}">
+                        <fieldset class="form-fieldset">
+                            <div class="form-field">
+                                <label class="form-label is-srOnly" for="search_query_adv">{{lang 'search.results.form_label'}}</label>
+                                <div class="form-prefixPostfix wrap">
+                                    <span class="fa fa-search form-control-feedback"></span>
+                                    <input class="form-input" id="search_query_adv" name="search_query_adv" placeholder="Search entire store here..." value="{{forms.search.query}}">
+
+                                    <!--<input class="button button--primary form-prefixPostfix-button--postfix" type="submit" value="{{lang 'search.results.form_button_text'}}">-->
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+        </li>
+        
+        <li class="navUser-item navUser-item--cart">
+            <a
+                class="navUser-action"
+                data-cart-preview
+                data-dropdown="cart-preview-dropdown"
+                data-options="align:right"
+                href="{{urls.cart}}">
+                <span class="icon" aria-hidden="true">
+                    <svg><use xlink:href="#icon-cart" /></svg>
+                </span>
+                (<span class="{{#if cart.items}} countPill--positive{{/if}} cart-quantity">{{cart.quantity}}</span>)
+            </a>
+
+            <div class="dropdown-menu" id="cart-preview-dropdown" data-dropdown-content aria-hidden="true"></div>
+        </li>
+        
+        <li class="navUser-item navUser-item parentdropdown">
+            <span class="icon" aria-hidden="true">
+                <svg><use xlink:href="#icon-sort" /></svg>
+            </span>
+            <div class="childdropdown">
+                <div class="childdrop-content">
+                    <a href="/login.php">Sign in</a> or <a href="/login.php?action=create_account">Register</a>
+                </div>
+            </div>
+        </li>
+        
+        
+    </ul>
+</nav>

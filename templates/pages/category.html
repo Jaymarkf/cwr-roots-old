@@ -1,0 +1,425 @@
+---
+category:
+    shop_by_price: true
+    products:
+        limit: {{theme_settings.categorypage_products_per_page}}
+blog:
+    recent_posts:
+        limit: {{theme_settings.homepage_blog_posts_count}}
+---
+{{inject "categoryProductsPerPage" theme_settings.categorypage_products_per_page}}
+{{#partial "head"}}
+    {{#if pagination.category.previous}}
+        <link rel="prev" href="{{pagination.category.previous}}">
+    {{/if}}
+    {{#if pagination.category.next}}
+        <link rel="next" href="{{pagination.category.next}}">
+    {{/if}}
+{{/partial}}
+
+{{#partial "page"}}
+<style>
+    button.clickTojump:hover {
+        color: #06028c !important;
+    }
+</style>
+
+<style>
+    figcaption.card-figcaption{
+        position: absolute !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        max-width: 82% !important;
+       left: 50% !important;
+       border:none !important;
+    }
+</style>
+<!--{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}-->
+
+{{#each breadcrumbs}}
+    {{#if name '===' 'Emergency Gravity / Portable Filters'}}
+        <div class="emergency-portable exist" style="display: none;">
+            TESTING PORTABLE
+        </div>
+    {{else if name '===' 'Crown Water Filter Series'}}
+        <div class="crown-water exist" style="display: none;">
+            TESTING CROWN
+        </div>
+    {{else if name '===' 'Replacements & Upgrades'}}
+        <div class="replacement-crown no-exist" style="display: none;">
+            TESTING Replacements & Upgrades
+        </div>
+    {{else if name '===' 'Air Purification'}}
+        <div class="air-purification exist" style="display: none;">
+            TESTING Air Purification
+        </div>
+    {{else if name '===' 'All Air Purification Replacements'}}   
+        <div class="all-air-purification no-exist" style="display: none;">
+            TESTING Air Purification
+        </div>
+    {{else if name '===' 'Air Purification Units'}}
+        <div class="all-air-purification no-exist" style="display: none;">
+            TESTING Air Purification
+        </div>
+    {{/if}}
+{{/each}}
+
+<div class="page page--category">
+    <div class="category-page-header {{#if category.name '==' 'Total Home Water Filtration'}}hungry-pita{{/if}}" {{#if category.name '==' 'Total Home Water Filtration'}}style="padding:0;"{{/if}}>
+        {{#if category.name '==' 'Total Home Water Filtration'}}
+            <div class="bg-th" style="background-image: url('https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/1920w/carousel/140/Total-HomeWater-Filt_Banner.png?c=1');height:400px;background-position:center;background-repeat:no-repeat;background-size:cover;">
+       
+            </div>
+        {{else}}
+        {{#unless theme_settings.hide_category_page_heading }}
+            <h1 class="page-heading">{{category.name}}</h1>
+            {{{region name="category_below_header"}}}
+        {{/unless}}
+        {{/if}}
+    </div>
+    
+    {{#if category.name "==" "Total Home Water Filtration"}}
+    <!--<a href="/bread-financing/" target="_blank">-->
+    <!--    <img class="lazyload mb-5" src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/bread-pay-banner.jpg?t=1699232820" alt="Bread Pay Banner Total Home Water Filtration"> -->
+    <!--</a>-->
+    {{/if}}
+
+    <div class="emergency-portable-category-page-header" style="display: none; background-image: url('https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/microsoftteams-image2.png?t=1769053840');"> 
+        {{#unless theme_settings.hide_category_page_heading }}
+            {{!-- <h1 class="page-heading">{{category.name}}</h1> --}}
+            {{{region name="category_below_header"}}}
+        {{/unless}}
+    </div>
+
+    <div class="crown-water-category-page-header" style="display: none;">
+        <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/crownwater.png?t=1589351715&_ga=2.110818754.6317717.1589328362-1335674609.1584404257" alt="Crownwater">
+    </div>
+
+    <div class="air-purification-category-page-header" style="display: none;">
+        <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/airpurification.png?t=1589351716&_ga=2.182787553.6317717.1589328362-1335674609.1584404257" alt="Airpurification">
+    </div>
+    <section class="page-content categorypage-row">
+        <!--{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}-->
+        
+        
+        <div class="main full grid-bg">
+            <div class="category-container">
+                {{#if category.faceted_search_enabled}}
+                    <aside class="page-sidebar" id="faceted-search-container">
+                        {{> components/category/sidebar}}
+                    </aside>
+                {{else if category.subcategories}}
+                    <aside class="page-sidebar" id="faceted-search-container">
+                        {{> components/category/sidebar}}
+                    </aside>
+                {{else if category.shop_by_price}}
+                    {{#if theme_settings.shop_by_price_visibility}}
+                         <aside class="page-sidebar" id="faceted-search-container">
+                            {{> components/category/sidebar}}
+                        </aside>
+                    {{/if}}
+                {{/if}}
+
+                <main class="page-content" id="product-listing-container">
+                    {{#if category.products}}
+                        {{> components/category/product-listing}}
+                    {{else}}
+                        <p>{{lang 'categories.no_products'}}</p>
+                    {{/if}}
+                    {{{region name="category_below_content"}}}
+                    
+                    {{#lengthEqual category.description 0}}
+              
+                    {{else}}
+                        <section class="page-content categorypage-row bc-content">
+                            
+                            {{{category.description}}}
+
+                            {{#if theme_settings.show_subcategories}}
+                                {{#if category.subcategories}}
+                                    <div class="sidebarBlock page-content-subcategories">
+                                        <h5 class="sidebarBlock-heading">Subcategories:</h5>
+                                        <ul class="navList">
+                                            {{#each category.subcategories}}
+                                            <li class="navList-item">
+                                                <a class="navList-action" href="{{url}}" alt="{{name}}" title="{{name}}">
+                                                    <div class="image-wrap{{#unless image}} image-placeholder{{/unless}}">
+                                                    {{#if image}}
+                                                        <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage image}}" alt="{{image.alt}}" title="{{image.alt}}">
+                                                    {{else}}
+                                                        <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn 'assets/img/BrandDefault.gif'}}" alt="{{image.alt}}" title="{{image.alt}}">
+                                                    {{/if}}
+                                                    </div>
+                                                    <span>{{name}}</span>
+                                                </a>
+                                            </li>
+                                            {{/each}}
+                                        </ul>
+                                    </div>
+                                {{/if}}
+                            {{/if}}
+                            
+                        </section>
+                            
+                    {{/lengthEqual}}
+
+                </main>
+            </div>
+        </div>
+        
+    </section>
+        
+<!----    <div class="whole-house-questionnaire">
+        <h2>Want to know which filter is best for you?</h2>
+        <p>Let our "water quality specialist" assist you today. Just fill out our questionnaire<br/> and we will happily offer the best technical and cost effective advice.</p>
+        <div class="questionnaire-button">
+            <a href="/whole-house-questionnaire/">Take The Whole House Questionnaire</a>
+        </div>
+    </div> 
+-->        
+{{#if category.name "!=" "Total Home Water Filtration"}}
+    <div class="whole-house-questionnaire">
+        <h2>Want to know which filter is best for you?</h2>
+        <p>Let our "water quality specialist" assist you today. Just fill out our questionnaire<br/> and we will happily offer the best technical and cost effective advice.</p>
+        <div class="questionnaire-button">
+            <a href="/whole-house-questionnaire/">Take The Whole House Questionnaire</a>
+        </div>
+    </div>
+{{/if}}
+</div>
+{{#if category.name "==" "Total Home Water Filtration"}}
+    <div class="whole-house-questionnaire">
+        <h2>Want to know which filter is best for you?</h2>
+        <p>Let our "water quality specialist" assist you today. Just fill out our questionnaire<br/> and we will happily offer the best technical and cost effective advice.</p>
+        <div class="questionnaire-button">
+            <a href="/whole-house-questionnaire/">Take The Whole House Questionnaire</a>
+        </div>
+    </div>
+{{/if}}
+{{#if (lang 'js-es6') '=='  'true'}}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const hasClass = (selector, className) => {
+        const el = document.querySelector(selector);
+        return el && el.classList.contains(className);
+    };
+
+    const show = (selector) => {
+        document.querySelectorAll(selector).forEach(el => el.style.display = '');
+    };
+
+    const hide = (selector) => {
+        document.querySelectorAll(selector).forEach(el => el.style.display = 'none');
+    };
+
+    if (hasClass('.emergency-portable', 'exist')) {
+        hide('.category-page-header');
+        show('.emergency-portable-category-page-header');
+
+    } else if (hasClass('.crown-water', 'exist')) {
+
+        if (hasClass('.replacement-crown', 'no-exist')) {
+            show('.category-page-header');
+            hide('.crown-water-category-page-header');
+        } else {
+            hide('.category-page-header');
+            show('.crown-water-category-page-header');
+        }
+
+    } else if (hasClass('.air-purification', 'exist')) {
+
+        if (hasClass('.all-air-purification', 'no-exist')) {
+            show('.category-page-header');
+            hide('.air-purification-category-page-header');
+        } else {
+            hide('.category-page-header');
+            show('.air-purification-category-page-header');
+        }
+    }
+
+    // Insert star rating block
+    const targets = document.querySelectorAll('#after-star, #after-star1');
+
+    if (targets.length) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'stamped-starrating stamped-badge-starrating';
+        wrapper.style.display = 'block';
+        wrapper.style.marginBottom = '0.5rem';
+
+        wrapper.innerHTML = `
+            <div class="stamped-fa stamped-fa-star"></div>
+            <div class="stamped-fa stamped-fa-star"></div>
+            <div class="stamped-fa stamped-fa-star"></div>
+            <div class="stamped-fa stamped-fa-star"></div>
+            <div class="stamped-fa stamped-fa-star"></div>
+        `;
+
+        targets.forEach(el => {
+            el.parentNode.insertBefore(wrapper.cloneNode(true), el);
+        });
+    }
+
+});
+</script>
+{{else}}
+<script>
+    $( document ).ready(function() {
+        if( $(".emergency-portable").hasClass("exist") ) {
+            $(".category-page-header").hide();
+            $(".emergency-portable-category-page-header").show();
+        } else if( $(".crown-water").hasClass("exist") ) {
+            if( $(".replacement-crown").hasClass("no-exist") ) {
+                $(".category-page-header").show();
+                $(".crown-water-category-page-header").hide();
+            } else {
+                $(".category-page-header").hide();
+                $(".crown-water-category-page-header").show();
+            }
+        } else if( $(".air-purification").hasClass("exist") ) {
+            if( $(".all-air-purification").hasClass("no-exist") ) {
+                $(".category-page-header").show();
+                $(".air-purification-category-page-header").hide();
+            } else {
+                $(".category-page-header").hide();
+                $(".air-purification-category-page-header").show();
+            }   
+        }
+        
+        /*else if( $(".category-validate").hasClass("wheelchair-product") ) {
+            $(".scooter-table").hide();
+            $(".wheelchair-table").show();
+        }*/ /*else if( $(".no-field").length ){
+            $("#scooter-table").hide();
+            $("#wheelchair-table").hide();
+        }*/
+        
+        if($('#after-star, #after-star1').length){
+            $('#after-star, #after-star1').before('<div class="stamped-starrating stamped-badge-starrating" style="display: block;margin-bottom: 0.5rem !important;">'+
+                '<div class="stamped-fa stamped-fa-star"></div>'+
+                '<div class="stamped-fa stamped-fa-star"></div>'+
+                '<div class="stamped-fa stamped-fa-star"></div>'+
+                '<div class="stamped-fa stamped-fa-star"></div>'+
+                '<div class="stamped-fa stamped-fa-star"></div>'+
+            '</div>'); 
+        }
+    });
+    
+
+
+    
+</script>
+{{/if}}
+
+
+{{#if category.name "==" "Total Home Water Filtration"}}
+<script>
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      const headerHeight = document.querySelector('header').offsetHeight + 65;
+      const offsetPosition = section.offsetTop - headerHeight ;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+    function showMoreContent() {
+        var moreContent = document.querySelector('.moreecontent');
+        var readMoreBtn = document.querySelector('.rdMore');
+        var readLessBtn = document.querySelector('.rdLess');
+        var dots = document.querySelector('.dotdotdot');
+    
+        moreContent.style.display = 'inline';
+        dots.style.display = 'none';
+        readMoreBtn.style.display = 'none';
+        readLessBtn.style.display = 'inline';
+    }
+
+    function showLessContent() {
+        var moreContent = document.querySelector('.moreecontent');
+        var readMoreBtn = document.querySelector('.rdMore');
+        var readLessBtn = document.querySelector('.rdLess');
+        var dots = document.querySelector('.dotdotdot');
+    
+        moreContent.style.display = 'none';
+        dots.style.display = 'inline';
+        readMoreBtn.style.display = 'inline';
+        readLessBtn.style.display = 'none';
+    }
+</script>
+<style>
+    section.page-content.categorypage-row .main.full.grid-bg {
+       overflow: unset;
+    }
+    @media(max-width:768px){
+        .hungry-pita,.bg-th{
+            height:280px !important;
+        }
+        
+    }
+</style>
+{{/if}}
+
+<div class="title">{{page.title}}</div>
+
+{{#if (lang 'js-es6') '=='  'true'}}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const sidebar = document.querySelector('.blog-sidebar.sidebar-category-border');
+    const productContainer = document.querySelector('#product-listing-container');
+    const facetedContainer = document.querySelector('#faceted-search-container');
+
+    if (!sidebar) return;
+
+    const moveSidebar = () => {
+        if (window.innerWidth < 800) {
+            if (productContainer) {
+                productContainer.insertAdjacentElement('afterend', sidebar);
+            }
+        } else {
+            if (facetedContainer) {
+                facetedContainer.appendChild(sidebar);
+            }
+        }
+    };
+
+    // Run on load
+    moveSidebar();
+
+    // Run on resize
+    window.addEventListener('resize', moveSidebar);
+
+});
+</script>
+{{else}}
+<script>
+$(document).ready(function() {
+  function moveSidebar() {
+    if ($(window).width() < 800) {
+      $('.blog-sidebar.sidebar-category-border').insertAfter('#product-listing-container');
+    } else {
+      // If you want it to go back to original place, you need its original parent
+      // Example: put it back into ".sidebar-wrapper" (change selector to match your DOM)
+      $('#faceted-search-container').append($('.blog-sidebar.sidebar-category-border'));
+    }
+  }
+
+  // Run on load
+  moveSidebar();
+
+  // Run on resize
+  $(window).resize(function() {
+    moveSidebar();
+  });
+});
+</script>
+{{/if}}
+
+
+
+
+{{/partial}}
+{{> layout/category-layout}}

@@ -1,0 +1,26 @@
+
+{{#eachIndex (split product.description '<!-- split -->')}}
+   {{#if index '==' '4' }} 
+      
+       <!--{{ item.length }}-->
+       
+       {{#lengthEqual item 18}}
+       
+       {{else}} 
+       
+            <section class="replacements-sec">
+                <div class="replacements-row row">
+                    {{{item}}}
+                    <!--<div class="replacement-button">
+                        <a href="/contact-us/">Click Here For Replacements</a>
+                    </div>
+                    <div class="replacement-text">
+                        <p>"If your unit has been customized with special upgraded filters, please contact us for correct replacements."</p>
+                    </div>-->
+                </div>
+            </section>
+    
+        {{/lengthEqual}} 
+        
+    {{/if}}
+{{/eachIndex}}

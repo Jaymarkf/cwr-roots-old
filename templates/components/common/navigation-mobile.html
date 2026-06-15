@@ -1,0 +1,29 @@
+ <!--<a href="#home" class="active">-->
+
+<div class="logo-and-toggle mobile-nav-logo">
+    <!--<div class="desktopMenu-toggle">
+        <a href="javascript:void(0);" class="mobileMenu-toggle">
+            <span class="mobileMenu-toggleIcon"></span>
+        </a>
+    </div>-->
+
+    {{#if page_type '===' 'default'}}
+        <h1 class="logo-wrap">{{> components/common/store-logo}}</h1>
+    {{else}}
+        <div class="logo-wrap">{{> components/common/store-logo}}</div>
+    {{/if}}
+</div>
+
+<!--</a>-->
+<!-- Navigation links (hidden by default) -->
+
+
+<div id="myLinks">
+    <div class="quickSearchWrap" id="quickSearch" aria-hidden="true" tabindex="-1" data-prevent-quick-search-close>
+         {{> components/common/navigation-menu}}
+    </div>
+</div>
+<!-- "Hamburger menu" / "Bar icon" to toggle the navigation links -->
+<a href="javascript:void(0);" class="icon" onclick="myFunction()">
+<i class="fa fa-bars"></i>
+</a>

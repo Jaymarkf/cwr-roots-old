@@ -1,0 +1,110 @@
+
+<section class="heroCarousel" role="Section"
+ {{!--
+    data-slick='{
+        "arrows": {{arrows}},
+        "mobileFirst": true,
+        "slidesToShow": 1,
+        "slidesToScroll": 1,
+        "autoplay": false,
+        "autoplaySpeed": 5000
+    }'
+   --}}
+    >
+    
+   
+       
+ <!--
+    <a href="/emergency-filter-with-2-gravity-with-metalgon-filters/" class="slick-slide">
+        <div class="heroCarousel-slide">
+            <div class="heroCarousel-image-wrapper" style="height: 30.363864491844417vw">
+                <video style="width:100%;height:100%"  autoplay loop poster="content/video-banner/hurracanebannerposter.png">
+                    <source src="content/video-banner/hurricane_final.mp4" type="video/webm">
+                    Your browser does not support the video tag.
+                    <video>
+            </div>
+        </div>
+    </a>
+-->
+
+    
+    
+    
+    
+    {{#each carousel.slides}}
+    {{#if url}}
+    <a href="{{url}}" {{#or (if @index 0)(if @index 1)}}target="_blank"{{/or}} {{#if url '===' 'https://www.youtube.com/watch?v=FRiOzb7fEMc&feature=youtu.be'}} target="_blank" {{/if}}>
+    {{/if}}
+        <div class="heroCarousel-slide {{#if ../theme_settings.homepage_stretch_carousel_images}}stretch{{/if}} {{#if @first}}heroCarousel-slide--first{{/if}}" aria-describedby="{{url}}">
+            <div class="heroCarousel-image-wrapper" {{#and image_height image_width}}style="height: {{multiply (divide image_height image_width) 100}}vw"{{/and}}>
+                      {{#if @first}}
+                            {{> components/common/responsive-img
+                                image=stencil_image
+                                class="heroCarousel-image"
+                                fallback_size='800w'
+                                lazyload='disabled'
+                            }}
+                    {{else}}
+                        {{> components/common/responsive-img
+                            image=stencil_image
+                            class="heroCarousel-image"
+                            fallback_size='800w'
+                            lazyload='lazyload'
+                        }}
+                    {{/if}}
+            </div>
+            {{#or heading text}}
+            <div class="heroCarousel-content--wrapper">
+                {{#if heading}}
+                    {{> components/carousel-content show_background=true}}
+                {{else}}
+                    {{#if text}}
+                        {{> components/carousel-content show_background=true}}
+                    {{else}}
+                        {{#if button_text}}
+                            {{> components/carousel-content show_background=false}}
+                        {{/if}}
+                    {{/if}}
+                {{/if}}
+            </div>
+            {{/or}}
+        </div>
+    {{#if url}}
+    </a>
+    {{/if}}
+    {{/each}}
+</section>
+{{!--   PAUSE 10 seconds on the first carousel item. The rest will slide 5 seconds --}}
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+
+  <!-- Slick JS -->
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+
+
+<script>
+  $(function(){
+    $('.heroCarousel').slick({
+      arrows: true,
+      dots: false,
+      autoplay: true,
+      autoplaySpeed: 10000, // start with 10s for the first slide
+      infinite: true,
+      slidesToShow: 1,
+      slidesToScroll: 1
+    });
+
+    console.log("✅ Slick initialized");
+
+    $('.heroCarousel').on('afterChange', function(event, slick, currentSlide){
+      var newSpeed = currentSlide === 0 ? 10000 : 5000;
+      slick.slickSetOption('autoplaySpeed', newSpeed, true);
+      console.log("➡️ Now showing slide index:", currentSlide, "Speed:", newSpeed);
+    });
+  });
+</script>
+
+{{!-- he --}}

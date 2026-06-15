@@ -1,0 +1,184 @@
+<div class="container 4661726c6579 {{#or (if product.sku "==" "AUSTIN-AIRHM400")(if product.sku "==" "CWR-AIO")(if product.sku "==" "POU-ROCWR2")}}mt-0{{/or}}" id="customed-product-tabs" {{#or (if product.sku "==" "AUSTIN-AIRHM400")(if product.sku "==" "CWR-AIO")(if product.sku "==" "POU-ROCWR2")}}style="margin-top: -1vw !important;"{{/or}}>
+
+    {{#or (if product.sku "==" "AUSTIN-AIRHM400")(if product.sku "==" "CWR-AIO")(if product.sku "==" "POU-ROCWR2")}}
+    <img class=" ls-is-cached lazyloaded mb-5" src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/bread-pay-banner.jpg?t=1699232820" alt="Bread Pay Banner">
+    </a>
+    {{/or}}
+    <ul class="tabs product-tabs-parent" data-tab role="tablist">
+    
+    {{#eachIndex (split product.description '<!-- split -->')}}  
+    
+        {{#if index '==' '0' }}
+            <!--{{ item.length }}-->
+        
+            {{#lengthEqual item 15}}
+
+            {{else}} 
+    
+                <li class="tab is-active" role="presentational">
+                     <a class="tab-title" href="#tab-overview" role="tab" tabindex="0" aria-selected="true" >Product Description</a>
+                </li>
+                
+            {{/lengthEqual}} 
+         
+        {{/if}}
+        
+        {{#if index '==' '1' }} 
+            <!--{{ item.length }}-->
+                    
+            {{#lengthEqual item 25}}
+
+            {{else}}
+       
+                <li class="tab" role="presentational">
+                     <a class="tab-title" href="#tab-specifications" role="tab" tabindex="0" aria-selected="false">Product Specifications</a>
+                </li>
+        
+            {{/lengthEqual}}    
+
+        {{/if}}
+        
+        {{#if index '==' '2' }}
+            <!--{{ item.length }}-->
+        
+            {{#lengthEqual item 19}}
+
+            {{else}}
+                
+                {{#lengthEqual item 18}}
+                
+                {{else}}
+
+                <li class="tab" role="presentational">
+                     <a class="tab-title refills" href="#tab-includes" role="tab" tabindex="0" aria-selected="false">Buy Refills Here</a>
+                </li>
+                
+                {{/lengthEqual}}
+        
+            {{/lengthEqual}}  
+        
+        {{/if}}
+        
+        {{#if index '==' '3' }}
+            <!--{{ item.length }}-->
+        
+            {{#lengthEqual item 19}}
+             <!-- test only item 19 {{item}}-->
+            {{else}}
+                
+                {{#lengthEqual item 17}}
+                   <!-- test only item 17 -->
+                {{else}} 
+
+                <li class="tab" role="presentational">
+                     <a class="tab-title" href="#tab-discounts" role="tab" tabindex="0" aria-selected="false">Instructions</a>
+                </li>
+                
+                {{/lengthEqual}}
+        
+            {{/lengthEqual}}  
+        
+        {{/if}}
+        
+        {{#if index '==' '4' }} 
+        <!-- DO NOTHING -->
+        {{/if}}
+        
+    {{/eachIndex}}  
+
+    </ul>
+
+    <div class="tabs-contents">
+
+
+
+    {{#eachIndex (split product.description '<!-- split -->')}}
+
+
+
+        {{#if index '==' '0' }}
+
+            <div role="tabpanel" aria-hidden="false" class="tab-content has-jsContent is-active" id="tab-overview">{{{item}}}</div>
+
+        {{/if}}
+
+        {{#if index '==' '1' }} 
+
+            <div role="tabpanel" aria-hidden="true" class="tab-content" id="tab-specifications">{{{item}}}</div>
+
+        {{/if}}
+
+        {{#if index '==' '2' }} 
+
+          <div role="tabpanel" aria-hidden="true" class="tab-content" id="tab-includes">{{{item}}}</div>
+
+        {{/if}}
+
+        {{#if index '==' '3' }} 
+          <div role="tabpanel" aria-hidden="true" class="tab-content" id="tab-discounts">{{{item}}}</div>
+        {{/if}}
+
+    {{/eachIndex}}  
+
+
+
+
+    </div>
+</div>
+
+<script>
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+</script>
+<style>
+    div#customed-product-tabs ul.tabs.product-tabs-parent li.tab a.tab-title{
+        border-radius: 15px;
+        box-shadow: 0 5px 0 3px rgba(78,92,111,.25);
+    }
+    div#customed-product-tabs ul.tabs.product-tabs-parent li.tab a.tab-title.refills{
+        /*background: #0439d9!important;*/
+        /*border: 2px solid #0439d9!important;*/
+        color: #fff !important;
+        background: #1c8195!important;
+         border: 2px solid #1c8195!important;
+        
+    }
+    .tabs-contents {
+        margin-top: 1rem;
+    }
+    {{#or (if product.sku "==" "AUSTIN-AIRHM400")(if product.sku "==" "CWR-AIO")(if product.sku "==" "POU-ROCWR2")}}
+    div#customed-product-tabs ul.tabs.product-tabs-parent li.tab a.tab-title{
+        width: 285px;
+    }
+    {{/or}}
+    body, html {
+        overflow-x: hidden;
+    }
+    @media screen and (min-width: 813px) and (max-width: 1260px){
+        div#customed-product-tabs ul.tabs.product-tabs-parent li.tab a.tab-title {
+            width: 100%;
+        }
+        div#customed-product-tabs ul.tabs.product-tabs-parent {
+            align-items: center;
+        }
+        div#customed-product-tabs ul.tabs.product-tabs-parent .tab {
+            width: 25%;
+        }
+    }
+</style>
+
+
+
+

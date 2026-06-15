@@ -1,0 +1,23 @@
+{{#partial "page"}}
+<div class="my-account">
+    <div class="my-account-header">
+        <h1>My Account</h1>
+    </div>
+<div class="container">
+<div class="account">
+<!--    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+    <h2 class="page-heading">{{lang 'account.recent_items.heading' }}</h2>-->
+    {{> components/account/navigation account_page='recent_items'}}
+
+    {{#unless customer.recently_viewed_products.items}}
+        {{> components/common/alert-info (lang 'account.recent_items.no_items')}}
+    {{/unless}}
+
+    <form action="{{urls.compare}}" method="post">
+        {{> components/products/grid products=customer.recently_viewed_products.items show_compare=customer.recently_viewed_products.show_compare}}
+    </form>
+</div>
+</div>
+</div>
+{{/partial}}
+{{> layout/base}}

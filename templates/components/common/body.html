@@ -1,0 +1,7 @@
+<div class="body {{#if template_file '===' 'pages/home'}}home{{/if}} {{#if blog.post.title '==' 'Breaking Free of the “Forever Chemical” That Threatens Our Water Supply'}}Blogpostbody{{/if}} {{#if page.title '==' 'Write a Review'}}write-review-body{{/if}}{{#if page.title '==' 'Product Videos'}}product-video{{/if}}" data-currency-code="{{currency_selector.active_currency_code}}">
+    {{#block "hero"}} {{/block}}
+    {{#block "page"}} {{/block}}
+    {{#block "hero-bottom"}} {{/block}}
+    {{> components/common/modal}}
+    {{> components/common/alert-modal}}
+</div>

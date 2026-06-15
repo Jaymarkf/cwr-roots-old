@@ -1,0 +1,270 @@
+// =============================================================================
+// STENCIL
+// =============================================================================
+
+
+// Tools
+// -----------------------------------------------------------------------------
+//
+// 1. Import Citadel's toolkit for use.
+//
+// -----------------------------------------------------------------------------
+
+@import "../../node_modules/@bigcommerce/citadel/dist/tools/toolkit"; // 1
+@import "tools/tools";
+
+// Settings
+// -----------------------------------------------------------------------------
+//
+// 1. Stencil global settings get imported first.
+// 2. Import all Citadel and Foundation settings.
+// 3. Import Citadel's version of foundation.
+//      - This enables the ability to "null" variables in the Stencil settings.
+// 4. Import Stencil's component settings overrides.
+// 5. Import tools which set/reset Citadel's global settings, to be consumed by
+//    the rest of Stencil.
+//
+// -----------------------------------------------------------------------------
+
+@import "settings/global/global"; // 1
+
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/global/global"; // 2
+
+@import "settings/global/tools"; // 5
+
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/normalize/normalize"; // 2
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/foundation/foundation"; // 2
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/bigcommerce/bigcommerce"; // 2
+
+@import "../../node_modules/@bigcommerce/citadel/dist/vendor/foundation/foundation"; // 3
+
+@import "settings/normalize/normalize"; // 4
+@import "settings/vendor/vendor"; // 4
+@import "settings/foundation/foundation"; // 4
+@import "settings/citadel/citadel"; // 4
+@import "settings/stencil/stencil"; // 4
+@import "settings/layouts/layouts"; // 4
+
+
+// Utilities
+// -----------------------------------------------------------------------------
+
+@import "utilities/utilities";
+@import "../../node_modules/@bigcommerce/citadel/dist/utilities/utilities";
+
+
+// Fonts
+// -----------------------------------------------------------------------------
+
+@import "fonts/fonts";
+
+
+// Components
+// -----------------------------------------------------------------------------
+//
+// 1. Import Citadel's normalize dependency.
+// 2. Import Citadel's components.
+// 2. Import Stencil's component additions and custom components.
+//
+// -----------------------------------------------------------------------------
+
+@import "../../node_modules/@bigcommerce/citadel/dist/vendor/normalize/normalize"; // 1
+@import "../../node_modules/@bigcommerce/citadel/dist/components/components"; // 2
+@import "components/components"; // 3
+
+
+// Layouts
+// -----------------------------------------------------------------------------
+//
+// 1. Stencil design layout files (example: Header or Footer).
+//
+// -----------------------------------------------------------------------------
+
+@import "layouts/layouts"; // 1
+
+@import "vendor/jstree/style";
+
+@import "roots/mods";
+@import "custom";
+@import "mobile";
+
+
+/****CENTERING NAV*/
+
+@media(min-width:801px){
+    li.navPages-item{
+    position:unset !important;
+}
+div.column-menu.navPage-subMenu{
+    left:50% !important;
+    margin:0;
+    transform:translateX(-50%) !important;
+}
+.quickSearchWrap#quickSearch,.navPages-list, .navPages-mainNav{
+    position:unset !important;
+}
+div.column-menu.navPage-subMenu{
+    top:70px !important;
+}
+.navPages{
+    width:auto !important;
+}
+
+}
+/**************END*/ 
+// Live Chat Widget
+div#livechat-eye-catcher-img {
+    display: none !important;
+}
+.no-thumbnail {
+    height: auto;
+}
+.sidebar-blogs .the-blog-img figure.blog-thumbnail .no-thumbnail {
+    height: 125px;
+}
+.header-quicksearch-etc{
+    margin-left:auto;
+}
+.col-md-4.col-sm-4.col-xs-12.section-title.featuredProds{
+    width:33.3333%;
+}
+.col-md-8.col-sm-8.col-xs-12.featuredProds{
+    .featuredProdsRow.row{
+        display:flex;
+    }
+    .row{
+        display:flex;
+    }
+    width:66.666667%;
+    .col-md-6.featuredBox{
+        padding-left:15px;
+        padding-right:15px;
+        width:100%;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+        .col-md-6.featuredtext{
+                -ms-flex: 0 0 50%;
+                flex: 0 0 50%;
+                max-width: 50%;
+        }
+        .col-md-6.featuredImage{
+                -ms-flex: 0 0 50%;
+                flex: 0 0 50%;
+                max-width: 50%;
+                text-align:right;
+        } 
+    }
+}
+.row{
+    display:flex;
+}
+.col-md-6{
+    width:100%;
+    max-width:50%;
+}
+@media (min-width:801px) and (max-width:1006px){
+    .topspot-img{
+        position:absolute;
+        right:14px;
+        width:max-content;
+        max-width:100%;
+        img{
+            height:45px;
+        }
+    }
+    [data-prevent-quick-search-close]{
+        max-width:530px;
+        a{
+            padding:8px;
+        }
+    }
+}
+@media(max-width:1200px) and (min-width:801px){
+    .orig-nav-mega .column-menu.navPage-subMenu{
+        top:75px !important;
+    }
+}
+@media(max-width:1291px) and (min-width:801px){
+    .topspot-img{
+        max-width:14%;
+        width:22%;
+    }
+    .header-logo .logo-and-toggle{
+        width:18% !important;
+        max-width:30% !important;
+    }
+}
+@media(max-width:1195px) and (min-width:801px){
+        .topspot-img{
+        max-width:17%;
+        width:22%;
+    }
+        .header-logo .logo-and-toggle{
+        width:16% !important;
+        max-width:30% !important;
+    }
+    .logo-and-toggle{
+        justify-content:flex-start !important;
+        .logo-wrap{
+            margin:0 !important;
+        }
+    }
+}
+@media(max-width:1176px) and (min-width:801px){
+    [data-prevent-quick-search-close]{
+        max-width:720px;
+        .navPages-action{
+            font-size:13px !important;
+        }
+    }
+}
+@media(max-width:800px){
+    .top-row-header.row{
+        display:block !important;
+    }
+} 
+@media(max-width:988px) and (min-width:801px){
+    .column-menu.navPage-subMenu{
+        top:62px !important;
+    }
+}
+@media(max-width:988px) and (min-width:801px){
+    [data-prevent-quick-search-close]{
+        max-width:600px;
+    }
+    .logo-wrap{
+        padding-top:10px;
+        padding-bottom:10px;
+    }
+    span.d-block.h6.text-light.mt-2.mb-0{
+        font-size: 12px;
+    }
+}
+
+.column-menu.navPage-subMenu{
+    @media(max-width:1176px) and (min-width:801px){
+        width:745px !important;
+    }
+    @media(max-width:1106px) and (min-width:801px){
+        width:705px !important;
+    }
+}
+
+.orig-nav-mega .navPages-item.hover .navPage-subMenu{
+    @media(min-width:1190px){
+        width:900px !important;
+    }    
+}
+@media(max-width:800px){
+    .header-contact.col-md-6.col-xs-12{
+        display: flex;
+        text-align: center;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 100%;
+        .outside-us-num,.toll-fee-num{
+            width:max-content;
+        }
+    }
+}

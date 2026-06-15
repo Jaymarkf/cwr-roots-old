@@ -1,0 +1,99 @@
+---
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+---
+---
+
+customer:
+
+    wishlists:
+
+      limit: 10
+
+---
+{{#partial "page"}}
+    <!--<div class="container">
+        {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+        {{#each product.shipping_messages}}
+            {{> components/common/alert-info message}}
+        {{/each}}
+    </div>
+-->
+    <div itemscope itemtype="http://schema.org/Product">
+        <div class="product-image-top row">
+            {{> components/products/product-view schema=true  }}
+            {{{region name="product_below_content"}}}
+        </div>
+
+        {{> components/products/new-tabs}}
+
+        <section class="product-details-bottom-warranty">
+            {{> components/common/product-page-details-bottom}}
+        </section>
+        
+        {{> components/common/inners/questionnaire}}
+        
+        {{> components/common/stamped}}
+        
+        {{> components/common/inners/replacements}}
+        
+        {{> components/common/inners/popular-units}}
+
+        
+        {{#if settings.show_product_reviews}}
+            {{#gt product.reviews.total 0}}
+                <div class="container">
+                    <h3 class="main-heading uppercase" id="reviews-accordion">Reviews</h3>
+                    {{> components/products/reviews reviews=product.reviews product=product urls=urls}}
+                </div>
+            {{/gt}}
+        {{/if}}
+    </div>
+
+    
+    <div id="productView-myModal" class="productV-modal">
+        <span class="productView-close">&times;</span>
+        <img class="productV-modal-content" id="productView-img01">
+    </div>
+
+<script>
+    // Get the modal
+    var modal = document.getElementById("productView-myModal");
+    
+    // Get the image and insert it inside the modal - use its "alt" text as a caption
+    var img = document.getElementById("product-view-image-modal");
+    var modalImg = document.getElementById("productView-img01");
+    img.onclick = function(){
+        modal.style.display = "flex";
+        modalImg.src = this.src;
+    }
+    
+    // Get the <span> element that closes the modal
+    var spanView = document.getElementsByClassName("productView-close")[0];
+    
+    // When the user clicks on <span> (x), close the modal
+    spanView.onclick = function() { 
+        modal.style.display = "none";
+    }
+</script>
+
+<script> 
+    (function e(){var e=document.createElement("script");e.type="text/javascript",e.async=true,e.onload=myInit,e.src="//cdn-stamped-io.azureedge.net/files/widget.min.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)})();
+
+    function myInit(){     
+       StampedFn.init({ 
+          apiKey: 'pubkey-qtt8hi0096543O26qwK9fWz4O8FZPS', // replace include # (hash)
+          storeUrl: 'www.cwrenviro.com/' // replace include # (hash), without https:// (e.g. www.domain.com)
+       });
+    } 
+</script>
+{{/partial}}
+{{> layout/base}}

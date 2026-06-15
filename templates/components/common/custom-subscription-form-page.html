@@ -1,0 +1,23 @@
+<div class="subscription-form-page">
+    <div class="subscription-content">
+        <div class="do-you-know-img">
+            <img src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/newsletter-page.png?t=1580882559&_ga=2.103328256.1425407128.1580862314-1805082025.1578530061">
+        </div>
+        <div class="subscription-page-form">
+            <form class="form" action="{{urls.subscribe.action}}" method="post">
+                <fieldset class="form-fieldset">
+                    <input type="hidden" name="action" value="subscribe">
+                    <input type="hidden" name="nl_first_name" value="bc">
+                    <input type="hidden" name="check" value="1">
+                    <div class="form-field">
+                        <label class="form-label is-srOnly" for="nl_email">{{lang 'common.email_address'}}</label>
+                        <div class="form-prefixPostfix wrap">
+                            <input class="form-input" id="nl_email" name="nl_email" type="email" value="{{customer.email}}" placeholder="{{lang 'newsletter.email_placeholder'}}">
+                            <input class="button form-prefixPostfix-button--postfix" type="submit" value="{{lang 'newsletter.subscribe_submit'}}">
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>

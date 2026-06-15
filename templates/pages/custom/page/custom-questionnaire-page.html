@@ -1,0 +1,33 @@
+{{#partial "page"}}
+
+<div class="warranty-banner" style="background-image: url('https://cdn11.bigcommerce.com/s-hpj3g3yvwh/product_images/uploaded_images/warranty-banner.png?t=1581915470&_ga=2.194560621.156180462.1581900068-1805082025.1578530061');">
+
+ 
+    <h1>WHOLE HOUSE QUESTIONNAIRE</h1>
+
+    <p>Please fill out the form below, and click submit so we can update your records.</p>
+</div>
+
+<div class="warranty-content container">
+
+    <main class="page">
+    
+        <div class="page-content bc-content">
+            
+
+            {{#replace '%%Syndicate%%' page.content}}
+                {{> components/page/rss_feed}}
+            {{else}}
+                {{{page.content}}}
+            {{/replace}}
+        
+                
+        </div>
+    
+    </main>
+    
+</div>
+
+{{/partial}}
+
+{{> layout/base}}
